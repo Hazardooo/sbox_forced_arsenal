@@ -1,0 +1,14 @@
+Layer0
+{
+ shader "standard.vfx"
+ F_TRANSLUCENT "1"
+ g_flOpacityScale "0.105"
+ g_vColorTint "[0.176 0.39 0.475 0]"
+ g_flMetalness "0.12"
+ g_flRoughness "0.13"
+ TextureColor "materials/default/default_color.tga"
+ TextureNormal "materials/default/default_normal.tga"
+ TextureAmbientOcclusion "materials/default/default_ao.tga"
+ TextureRoughness "materials/default/default_rough.tga"
+ TextureTranslucency "materials/default/default_trans.tga"
+}

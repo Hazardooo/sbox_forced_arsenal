@@ -1,0 +1,22 @@
+{
+  "Title": "Forced Arsenal Sandbox",
+  "Type": "addon",
+  "Org": "local",
+  "OrgTitle": null,
+  "Ident": "forced_arsenal_sandbox",
+  "Schema": 1,
+  "IncludeSourceFiles": false,
+  "Resources": "weapons/forced/*.sent\nweapons/forced/*.csx",
+  "PublishUsedAssetsOnly": false,
+  "PackageReferences": [],
+  "EditorReferences": null,
+  "Mounts": null,
+  "IsStandaloneOnly": false,
+  "AI": {
+    "EnableMcpCommunication": true
+  },
+  "Metadata": {
+    "StartupScene": "scenes/testing_scene.scene",
+    "ParentPackage": "facepunch.sandbox"
+  }
+}

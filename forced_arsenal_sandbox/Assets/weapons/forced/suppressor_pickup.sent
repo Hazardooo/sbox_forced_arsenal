@@ -1,0 +1,13 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": "weapons/forced/suppressor_pickup.prefab",
+  "Title": "Глушитель",
+  "Description": "Подойдите, чтобы подобрать. Удерживайте C с совместимым оружием.",
+  "Category": "Pickup",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

@@ -1,0 +1,357 @@
+{
+  "RootObject": {
+    "__guid": "cfed8050-fef5-4d36-bc02-7149a41204c1",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "coach_hands",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "viewmodel",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "ViewModel",
+        "__guid": "785bbe57-60c6-453e-a658-3f3a250fd1a3",
+        "__enabled": true,
+        "Flags": 0,
+        "ADSBobScale": 0.15,
+        "ADSInertiaScale": 0.3,
+        "DeploySound": {
+          "Id": "cd40d880-a62f-4e55-93b7-5caad138cd31",
+          "Path": "weapons/common/foley/foley_deploy_weapon_01.sound"
+        },
+        "EjectBrass": null,
+        "FieldOfView": 90,
+        "IncrementalReloadFinishSounds": [
+          {
+            "Time": 0.6,
+            "Sound": "weapons/m4a1/sounds/reload/gun_grab_foley.sound"
+          }
+        ],
+        "IncrementalReloadSoundEvents": [
+          {
+            "Time": 0,
+            "Sound": "weapons/shotgun/sounds/shotgun_load.sound"
+          }
+        ],
+        "IncrementalReloadStartSounds": [],
+        "IsIncremental": true,
+        "JumpLandScale": 1,
+        "JumpLandTiltScale": 1,
+        "LookInertia": false,
+        "LookInertiaAmount": 1,
+        "MovementBob": false,
+        "MuzzleEffect": {
+          "_type": "gameobject",
+          "prefab": "prefabs/effects/default_muzzleflash.prefab"
+        },
+        "MuzzleGameObject": {
+          "_type": "gameobject",
+          "go": "80e0751c-b4fb-4d7f-a3be-f078072143f8"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "ReloadSoundEvents": [],
+        "Renderer": {
+          "_type": "component",
+          "component_id": "c8e3a4e8-12eb-4ab2-921e-9b915e90373b",
+          "go": "049a3dbf-77d7-42a8-a78b-4e1141418307",
+          "component_type": "SkinnedModelRenderer"
+        },
+        "ShellEjectGameObject": {
+          "_type": "gameobject",
+          "go": "d4cd8f5d-0bf1-43ab-896c-a08a48836854"
+        },
+        "TracerEffect": {
+          "_type": "gameobject",
+          "prefab": "prefabs/effects/default_tracer.prefab"
+        }
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "049a3dbf-77d7-42a8-a78b-4e1141418307",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Hands",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.SkinnedModelRenderer",
+            "__guid": "c8e3a4e8-12eb-4ab2-921e-9b915e90373b",
+            "__enabled": true,
+            "Flags": 0,
+            "Animation": {
+              "Graph": null,
+              "Parameters": {}
+            },
+            "AnimationGraph": null,
+            "BodyGroups": 21,
+            "BoneMergeTarget": null,
+            "CreateAttachments": false,
+            "CreateBoneObjects": false,
+            "DeformationMode": "Normal",
+            "LightmapOffset": null,
+            "LodOverride": null,
+            "LowDetailAnimation": false,
+            "MaterialGroup": null,
+            "MaterialOverride": null,
+            "Materials": null,
+            "Model": {
+              "Id": "0843ef28-00fc-0000-c400-000000000000",
+              "Path": "weapons/shared/first_person/v_first_person_arms_human.vmdl"
+            },
+            "Morphs": {},
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Parameters": {},
+            "PlaybackRate": 1,
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            },
+            "RenderType": "Off",
+            "Sequence": {
+              "Name": null,
+              "Looping": true,
+              "Blending": false
+            },
+            "Tint": "1,1,1,1",
+            "UseAnimGraph": false
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "b5d945c2-9071-4a2b-9053-d5732cd237ca",
+        "__version": 2,
+        "__Prefab": "weapons/forced/coach_body.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [
+            {
+              "Id": {
+                "Type": "GameObject",
+                "IdValue": "80e0751c-b4fb-4d7f-a3be-f078072143f8"
+              },
+              "Parent": {
+                "Type": "GameObject",
+                "IdValue": "760695c3-98bf-4955-a9ad-085ca716237f"
+              },
+              "PreviousElement": {
+                "Type": "GameObject",
+                "IdValue": "d2ad76bb-9d97-4c35-91c7-4d3d0be34ad8"
+              },
+              "ContainerProperty": "Children",
+              "IsContainerArray": true,
+              "Data": {
+                "__guid": "80e0751c-b4fb-4d7f-a3be-f078072143f8",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Muzzle",
+                "Position": "12.86,0,0.453",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": []
+              }
+            },
+            {
+              "Id": {
+                "Type": "GameObject",
+                "IdValue": "d4cd8f5d-0bf1-43ab-896c-a08a48836854"
+              },
+              "Parent": {
+                "Type": "GameObject",
+                "IdValue": "760695c3-98bf-4955-a9ad-085ca716237f"
+              },
+              "PreviousElement": {
+                "Type": "GameObject",
+                "IdValue": "80e0751c-b4fb-4d7f-a3be-f078072143f8"
+              },
+              "ContainerProperty": "Children",
+              "IsContainerArray": true,
+              "Data": {
+                "__guid": "d4cd8f5d-0bf1-43ab-896c-a08a48836854",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Eject",
+                "Position": "-1,-0.800000012,0.550000012",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": []
+              }
+            }
+          ],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "760695c3-98bf-4955-a9ad-085ca716237f"
+              },
+              "Property": "Name",
+              "Value": "Coach visual"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "760695c3-98bf-4955-a9ad-085ca716237f"
+              },
+              "Property": "Position",
+              "Value": "13.8000002,-4.55000019,-4.11999989"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "760695c3-98bf-4955-a9ad-085ca716237f"
+              },
+              "Property": "Rotation",
+              "Value": "0.000380646117,-0.0436177254,0.00871822983,0.999010205"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "9c57daa7-6ffd-4033-a5a6-3c74fe66b6f3"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "ed8b28a8-1ff1-4378-9f1a-3b3500c3721a"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "7fde6ac5-68cf-4439-831f-d5a93e7f2107"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "0507b469-15b9-4602-aacf-b87f813d8251"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "5228c5f7-7f7a-4cc8-a857-6eb29167df2a"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "0b1d035d-08eb-437b-9777-f6559d71a2d4"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "0f567583-3495-4e04-8c86-3b593db57731"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "f140d223-186a-4e33-9dde-a4b4b20a19e1"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            },
+            {
+              "Target": {
+                "Type": "Component",
+                "IdValue": "f3bb366b-184e-42f8-82fc-9c1491567392"
+              },
+              "Property": "RenderType",
+              "Value": "Off"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "760695c3-98bf-4955-a9ad-085ca716237f": "b5d945c2-9071-4a2b-9053-d5732cd237ca",
+          "244d9554-8b8f-4bb0-99e9-08188289d340": "4dd76696-5b7b-42fc-8d5b-0cadb6de022e",
+          "a06beda1-aa81-4342-9246-d8194bd4a35e": "3b494198-8a0a-4da9-aa21-2e7dcad3f507",
+          "8210dfce-68d9-4335-ae3b-777f3c359a73": "211bbbe0-7b8d-4d25-9181-10e2cc36d191",
+          "64ee15fd-756e-448f-bb5d-97840ff86d26": "4ee6817a-702c-446b-bfe5-709ea301b857",
+          "8ca389d9-adbc-405d-b1c8-9cef5848038d": "7361af0b-9793-4d45-a58d-1a0bcd4013d9",
+          "bc11ca90-23ca-4cc8-a4b5-e98b335b4f97": "ae429e55-abb2-4589-b245-8435774288d8",
+          "736c5665-b508-4285-a850-bc197d2a9ad7": "740f45eb-5dac-4e4d-8908-d68809dc24d8",
+          "db97608a-3845-4361-80a2-0e8e1fb25bcb": "4efab043-b7a4-45f7-a7c2-8cfc6a0f588e",
+          "d2ad76bb-9d97-4c35-91c7-4d3d0be34ad8": "836d9922-11ae-400b-aa13-788fe3ceda71",
+          "9c57daa7-6ffd-4033-a5a6-3c74fe66b6f3": "9c206c89-baff-487a-9e8c-ccacbcbb0d58",
+          "ed8b28a8-1ff1-4378-9f1a-3b3500c3721a": "56a11560-6be6-4ec2-bb4a-b1178359f3b4",
+          "7fde6ac5-68cf-4439-831f-d5a93e7f2107": "151864ff-89c1-435e-80cf-314eb1b9ecb8",
+          "0507b469-15b9-4602-aacf-b87f813d8251": "733da153-12b1-4026-bd37-581803838ded",
+          "5228c5f7-7f7a-4cc8-a857-6eb29167df2a": "48be6a38-4067-4714-8315-502e713b67b0",
+          "0b1d035d-08eb-437b-9777-f6559d71a2d4": "35737e46-dcc5-4d50-a351-f99d888b7303",
+          "0f567583-3495-4e04-8c86-3b593db57731": "6a60533e-072e-4658-8e91-153c9dc883be",
+          "f140d223-186a-4e33-9dde-a4b4b20a19e1": "b0a41753-d42b-4d1c-9c51-afa59b5fa18e",
+          "f3bb366b-184e-42f8-82fc-9c1491567392": "dc042318-dc56-4b20-a5a8-16d1c832da3e"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

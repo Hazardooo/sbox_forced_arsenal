@@ -1,0 +1,13 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": "weapons/forced/coach.prefab",
+  "Title": "Мини-обрез",
+  "Description": "Старая двустволка с короткими стволами. R — переломить и зарядить.",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

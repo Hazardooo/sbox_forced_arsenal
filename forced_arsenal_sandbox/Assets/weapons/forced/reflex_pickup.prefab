@@ -1,0 +1,95 @@
+{
+  "RootObject": {
+    "__guid": "cd1a286a-8b64-4efd-a80f-c8dd4a49a779",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "reflex_pickup",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 1,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 3,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.BoxCollider",
+        "__guid": "7fa69ac3-fbe7-4259-a949-0fccb061672b",
+        "__enabled": true,
+        "Flags": 0,
+        "Center": "0,0,6",
+        "ColliderFlags": 0,
+        "Elasticity": null,
+        "Friction": null,
+        "IsTrigger": true,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnObjectTriggerEnter": null,
+        "OnObjectTriggerExit": null,
+        "OnTriggerEnter": null,
+        "OnTriggerExit": null,
+        "RollingResistance": null,
+        "Scale": "18,16,12",
+        "Static": false,
+        "Surface": null,
+        "SurfaceVelocity": "0,0,0"
+      },
+      {
+        "__type": "ArsenalPickup",
+        "__enabled": true,
+        "PickupSound": "sounds/weapons/ammo_pickup.sound",
+        "__guid": "5a86e4ee-f19e-438c-8a7a-1d8ef28d7af4",
+        "Slot": 1
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "33c1778f-d113-4135-ad69-ce3296303e36",
+        "__version": 2,
+        "__Prefab": "weapons/forced/reflex.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "b0b8da24-ad94-4a4d-b99f-b36cda4a70b1"
+              },
+              "Property": "Position",
+              "Value": "0,0,0.12"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "b0b8da24-ad94-4a4d-b99f-b36cda4a70b1"
+              },
+              "Property": "Scale",
+              "Value": "1.54999995,1.54999995,1.54999995"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "b0b8da24-ad94-4a4d-b99f-b36cda4a70b1": "33c1778f-d113-4135-ad69-ce3296303e36",
+          "8ddbd49f-8610-49f3-b8a0-25d36d04de06": "2dfe5d07-aece-4dca-a476-649ebc203371",
+          "2a92ce94-1e28-4152-92b4-34705da05f7b": "d6281755-e8ba-494e-8ae9-83d71529dba8"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
