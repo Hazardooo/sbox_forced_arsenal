@@ -34,9 +34,11 @@ public sealed class ArsenalInspect : GameObjectSystem
             current=next;
             if(!next.IsValid()) return;
         }
-        bool held=Input.Down("inspectmenu") && !Input.Down("spawnmenu");
+        var gun=current.GetComponent<ArsenalRifle>();
+        bool pistolKey=gun is ArsenalPistol && Input.Keyboard.Down("c");
+        bool held=(Input.Down("inspectmenu") || pistolKey) && !Input.Down("spawnmenu");
         if(held) Input.Clear("inspectmenu");
-        current.Inspecting=held && !current.GetComponent<ArsenalRifle>().IsReloading;
+        current.Inspecting=held && !gun.IsReloading;
         Block();
         bool visible=current.Inspecting || (current.Installed & 1)!=0;
         if(!visible)
@@ -105,8 +107,15 @@ public sealed class ArsenalSlots : PanelComponent
             menu.Style.Set("position:absolute; width:100%; height:100%; background-color:rgba(10,14,17,.24); pointer-events:all;");
             Make(gun.DisplayName+"   /   ОСНАЩЕНИЕ","left:6%; top:8%; font-size:24px; background-color:#10171bea; padding:12px 20px;");
             Make("C    ОТПУСТИТЬ ДЛЯ ВЫХОДА","left:6%; bottom:8%; font-size:15px; padding:10px 15px; background-color:#10171bdd;");
-            Make("","left:59%; top:27%; width:1px; height:14%; background-color:#e1e4df;");
-            Make("","left:23%; top:22%; width:1px; height:14%; background-color:#e1e4df;");
+            if(Mount.Supports(1)) Make("","left:59%; top:27%; width:1px; height:14%; background-color:#e1e4df;");
+            if(Mount.Supports(2)) Make("","left:23%; top:22%; width:1px; height:14%; background-color:#e1e4df;");
+            if(gun is ArsenalPistol)
+            {
+                var ammo=gun.Clip1<0?"ВМЕСТИМОСТЬ   "+gun.ClipMaxSize:"ПАТРОНЫ   "+gun.Clip1+" / "+gun.ClipMaxSize;
+                Make("ОДИНОЧНЫЙ   /   "+ammo,
+                    (Mount.Supports(2) ? "left:6%; bottom:15%;" : "left:6%; top:17%;") +
+                    " font-size:17px; padding:12px 20px; background-color:#10171bea;");
+            }
             optic=Make("","");
             muzzle=Make("","");
             reserve=Make("","right:6%; bottom:8%; font-size:16px; padding:11px 18px; background-color:#10171bea;");
@@ -121,6 +130,8 @@ public sealed class ArsenalSlots : PanelComponent
         if(state==previous) return;
         previous=state;
         reserve.Text="ЗАПАС     /     ПРИЦЕЛ   "+(loose & 1)+" / 1       ГЛУШИТЕЛЬ   "+((loose & 2)!=0?1:0)+" / 1";
+        if(gun is ArsenalPistol)
+            reserve.Text=Mount.Supports(2)?"ГЛУШИТЕЛЬ В ЗАПАСЕ   "+((loose & 2)!=0?1:0)+" / 1":"УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА";
         menu.Style.Set(Mount.Inspecting?"display:flex;":"display:none;");
         DrawSlot(optic,1,"ПРИЦЕЛ","left:59%; bottom:73%; transform:translateX(-50%);",loose);
         DrawSlot(muzzle,2,"ГЛУШИТЕЛЬ","left:23%; bottom:78%; transform:translateX(-50%);",loose);

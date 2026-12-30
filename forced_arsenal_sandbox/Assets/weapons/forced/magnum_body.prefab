@@ -1,0 +1,361 @@
+{
+  "RootObject": {
+    "__guid": "019ff5f4-a707-5c92-b7e6-6b28e828aa9e",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "magnum_body",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "0.75,0.75,0.75",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "f9c7d809-bcbd-5bcb-a13a-1f465a5c5f46",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Frame",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "12ab2301-df2f-5ac8-b0d1-7c0a9bf4b0de",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "2a523859-95dc-5868-b18a-1d5216eedda2",
+              "Path": "models/forced/sidearms/magnum_frame.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "81d6e78e-d0a9-500d-8896-a3ca54d17dc5",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Latch and hammer",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "e4f59b86-eabc-5797-a68d-cf6db74b5b3b",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "e52f3f2a-6775-5253-a2c9-b03eaeb1f9ff",
+              "Path": "models/forced/sidearms/magnum_controls.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "7111cdb1-010f-5acb-9560-05ce47e9e610",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Cylinder",
+        "Position": "-2.30425,0,-0.00966",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "8dbd6e12-92cc-572b-a409-4378f0f4b418",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "1e547ee9-5eb8-52d0-ab89-282fca5c23d4",
+              "Path": "models/forced/sidearms/magnum_cylinder.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "f79f48a2-044a-5f70-868c-20710f2768f7",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Sights",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "06c82f6a-6893-58fe-9c79-99f8d28527f8",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "f4cec337-dcf7-5bb2-8731-d966e2609609",
+              "Path": "models/forced/sidearms/magnum_sights.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "15824ef7-cc36-5d53-909f-935f7f02a449",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Vent rib and barrel",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "8e216a88-b38f-552b-ad45-c7465a0f6482",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "dcb1826a-5edd-5f0f-a804-96b1f5382310",
+              "Path": "models/forced/sidearms/magnum_barrel.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "0ce5e348-e09f-5aae-9a9b-0a81a4ddca90",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Trigger",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "b97c3f5d-71e1-5fdc-907c-cdbd783e1bce",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "32001b38-ff96-538a-80d7-1422a871773e",
+              "Path": "models/forced/sidearms/magnum_trigger.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "b944c907-b754-50b2-a492-7dc6b7f54b08",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Walnut grip",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "46169964-1690-571b-9ba3-f5a131fe6c81",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "52b2a651-a6b3-5a14-93e1-53591e7ddc79",
+              "Path": "models/forced/sidearms/magnum_grip.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "6cadd93a-1172-5d0b-b2a1-04b0c45df734",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Checkering",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "3cca29bf-a39c-5e6f-9ed9-527526caee30",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "dbb1ed0d-a55b-5b2d-a796-d51332dd5778",
+              "Path": "models/forced/sidearms/magnum_inlay.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "524d713b-fcee-59e7-9ec4-f5ffaee94fba",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Cartridges",
+        "Position": "-2.30425,0,-0.00966",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "f4d1a316-3207-5b17-b5de-19c32e9d268e",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "42a0c433-252d-53f1-884f-3304c8778112",
+              "Path": "models/forced/sidearms/magnum_cartridges.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

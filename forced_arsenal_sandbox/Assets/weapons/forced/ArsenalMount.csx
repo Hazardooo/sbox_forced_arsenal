@@ -39,7 +39,7 @@ public sealed class ArsenalMount : Component
     public void Fit(GameObject root,bool local)
     {
         if(!root.IsValid()) return;
-        var model=root.GetComponent<BaseWeaponModel>();
+        var model=root.GetComponent<BaseWeaponModel>(true);
         if(!model.IsValid() || !model.MuzzleGameObject.IsValid()) return;
         var muzzle=model.MuzzleGameObject;
         var gun=muzzle.Parent;

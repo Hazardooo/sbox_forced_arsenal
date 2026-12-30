@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/forced_finish/glock17/detail_c.tga"
+ TextureNormal "materials/forced_finish/glock17/detail_n.tga"
+ TextureRoughness "materials/forced_finish/glock17/detail_r.tga"
+ g_flMetalness "0.025"
+}

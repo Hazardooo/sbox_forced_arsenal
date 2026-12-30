@@ -42,24 +42,35 @@ public class ArsenalRifle : IronSightsWeapon
             shadow.Flags|=GameObjectFlags.NotNetworked|GameObjectFlags.NotSaved;
             shadow.WorldTransform=WorldModel.WorldTransform;
             foreach(var part in WorldModel.GetComponentsInChildren<MeshComponent>())
-            {
-                var obj=new GameObject(true,"Silhouette");
-                obj.Flags|=GameObjectFlags.NotNetworked|GameObjectFlags.NotSaved;
-                obj.Parent=shadow;
-                obj.WorldTransform=part.WorldTransform;
-                var renderer=obj.Components.Create<ModelRenderer>();
-                renderer.Model=part.Model;
-                renderer.RenderType=ModelRenderer.ShadowRenderType.ShadowsOnly;
-            }
+                AddShadowPart(part.Model,part.WorldTransform);
+            if(this is ArsenalPistol)
+                foreach(var part in WorldModel.GetComponentsInChildren<ModelRenderer>())
+                    AddShadowPart(part.Model,part.WorldTransform);
         }
         shadow.WorldTransform=WorldModel.WorldTransform;
     }
+
+    private void AddShadowPart(Model model,Transform transform)
+    {
+        if(model==null) return;
+        var obj=new GameObject(true,"Silhouette");
+        obj.Flags|=GameObjectFlags.NotNetworked|GameObjectFlags.NotSaved;
+        obj.Parent=shadow;
+        obj.WorldTransform=transform;
+        var renderer=obj.Components.Create<ModelRenderer>();
+        renderer.Model=model;
+        renderer.RenderType=ModelRenderer.ShadowRenderType.ShadowsOnly;
+    }
+
     private GameObject rifle, magazine, bolt;
     private SkinnedModelRenderer arms;
     private TimeSince drawClock, reloadClock;
     private bool emptyReload;
     private float phase, sprint, walk;
 
+    public virtual Vector3 HipPosition => new Vector3(13.9f,-4.65f,-4.2f);
+    public virtual float HipPitch => -5;
+    public virtual float HipYaw => 1.8f;
     public virtual float SightHeight => 2.02f;
     public virtual float KickScale => 1;
     public virtual bool ManualRack => true;
@@ -139,6 +150,10 @@ public class ArsenalRifle : IronSightsWeapon
     }
 
     // Pose the receiver, both wrists and the magazine in a common receiver space.
+    protected virtual Vector3 AimPosition(float height) => new Vector3(11.9f,0,-height);
+    protected virtual Rotation InspectRotation() => Turn(-14,49,6);
+    protected virtual Vector3 InspectPosition() => new Vector3(14.4f,-2.5f,-2.65f);
+
     public void Animate()
     {
         float dt=Time.Delta;
@@ -148,7 +163,7 @@ public class ArsenalRifle : IronSightsWeapon
         sprint+=(run-sprint)*(1-MathF.Exp(-dt*10));
         phase+=dt*(8+5*sprint)*speed;
         float drop=1-Ease(drawClock,0,.37f);
-        float down=sprint;
+        float down=this is ArsenalPistol ? sprint*Ease(TimeSinceShoot,.55f,.80f) : sprint;
         float t=IsReloading && !IncrementalReloading?Math.Clamp(reloadClock/ReloadTime,0f,1f):0;
         float pose=Ease(t,0,.18f)*(1-Ease(t,emptyReload?.84f:.76f,1));
         float pull=Ease(t,.181f,.29f);
@@ -163,21 +178,22 @@ public class ArsenalRifle : IronSightsWeapon
         walk+=(speed-walk)*(1-MathF.Exp(-dt*12));
         float sway=(1-aim)*(1-pose)*walk;
         float snap=Ease(t,.598f,.651f)-Ease(t,.651f,.73f);
-        var pos=Mix(new Vector3(13.9f,-4.65f,-4.2f),new Vector3(11.9f,0,-SightHeight),aim);
+        float height=SightHeight;
+        var pos=Mix(HipPosition,AimPosition(height),aim);
         pos+=new Vector3(-1.3f*kick,MathF.Sin(phase)*.31f*sway,.25f*MathF.Cos(phase*2)*sway+.036f*MathF.Sin(Time.Now*2)*(1-aim));
         pos+=new Vector3(3.7f,.32f,3.1f)*pose+new Vector3(.35f,-.2f,.19f)*snap;
         pos+=new Vector3(1,1,-1.7f)*down+new Vector3(1,-2,-10)*drop;
         pos+=new Vector3(-.72f,.35f,-.6f)*outMag+new Vector3(-.62f,0,-.12f)*rack;
-        var rot=Turn(-5*(1-aim)-kick*(3-2*aim)+down*24+drop*32-3*pose+2*snap+3*outMag-1.6f*rack,
-            1.8f*(1-aim)+down*28+drop*17+10*pose-11*cant,down*19+19*pose+drop*28-43*cant);
+        var rot=Turn(HipPitch*(1-aim)-kick*(3-2*aim)+down*24+drop*32-3*pose+2*snap+3*outMag-1.6f*rack,
+            HipYaw*(1-aim)+down*28+drop*17+10*pose-11*cant,down*19+19*pose+drop*28-43*cant);
         // Keep both wrists in receiver space for the whole inspection transition.
         bool inspecting=mount.IsValid() && mount.Inspecting;
         inspection=Math.Clamp(inspection+dt*(inspecting?4.8f:-6f),0f,1f);
         if(inspection>0)
         {
             float blend=Ease(inspection,0,1);
-            pos=Mix(pos,new Vector3(14.4f,-2.5f,-2.65f),blend);
-            rot=Rotation.Slerp(rot,Turn(-14,49,6),blend);
+            pos=Mix(pos,InspectPosition(),blend);
+            rot=Rotation.Slerp(rot,InspectRotation(),blend);
         }
         rifle.LocalPosition=pos;
         rifle.LocalRotation=rot;
@@ -246,12 +262,11 @@ public class ArsenalRifle : IronSightsWeapon
         }
     }
 
-    public void Arm(bool left,Vector3 wrist,Rotation palm,float open,float release)
+    protected void Forearm(bool left,Vector3 wrist,Rotation palm,float release)
     {
         var suffix=left?"_L":"_R";
-        float side=left?1:-1;
         var shoulder=rifle.LocalRotation.Inverse*(new Vector3(-2,left?13f:-9f,left?-16f:-13f)-rifle.LocalPosition);
-        var axis=(wrist-shoulder).Normal;
+        var axis=(wrist-shoulder / rifle.LocalScale.x).Normal;
         // Follow the turning palm with the forearm during the magazine exchange.
         if(left) axis=Mix(axis,palm.Forward,.46f*Ease(release,0,1)).Normal;
         var elbow=wrist-axis*10.4f;
@@ -265,6 +280,13 @@ public class ArsenalRifle : IronSightsWeapon
             Bone("arm_lower"+suffix+"_twistctrl"+i,p,twist);
         }
         Bone("hand"+suffix,wrist,palm);
+    }
+
+    public void Arm(bool left,Vector3 wrist,Rotation palm,float open,float release)
+    {
+        Forearm(left,wrist,palm,release);
+        var suffix=left?"_L":"_R";
+        float side=left?1:-1;
         float contact=1-Ease(release,0,.36f);
         Thumb(left,wrist,palm,contact,release);
         for(int i=0;i<4;i++)
