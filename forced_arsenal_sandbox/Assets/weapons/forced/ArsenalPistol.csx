@@ -198,15 +198,20 @@ public class ArsenalPistol : ArsenalWeapon
             delta * a, delta * b, delta * c, first, second);
     }
 
+    public virtual void PoseSupportThumb(Vector3 wrist, Rotation delta, float hand, float spread)
+    {
+        // Support thumb sits snugly tucked underneath the firing thumb along the left frame.
+        WrapSupportFinger("thumb", wrist, delta, hand, spread, new Vector3(.62f, .38f, 1.32f),
+            Turn(-46f, -4f, 102f), Turn(-34f, -6f, 108f), Turn(-18f, -4f, 114f), 1.87f, 1.43f);
+    }
+
     // Compact overlapping-thumb two-hand support grip ("пальчик на пальчик") matching stock s&box 1911 framing.
     public void PoseThumbsForwardSupport(Vector3 wrist, Rotation palm, float hand)
     {
         var basis = Rotation.Slerp(SupportPalm, Turn(-21f, -6f, 91f), hand);
         var delta = palm * basis.Inverse;
         float spread = 4f * hand * (1f - hand);
-        // Support thumb sits snugly tucked underneath the firing thumb along the left frame.
-        WrapSupportFinger("thumb", wrist, delta, hand, spread, new Vector3(.62f, .38f, 1.32f),
-            Turn(-46f, -4f, 102f), Turn(-34f, -6f, 108f), Turn(-18f, -4f, 114f), 1.87f, 1.43f);
+        PoseSupportThumb(wrist, delta, hand, spread);
         WrapSupportFinger("index", wrist, delta, hand, spread, new Vector3(3.38f, .42f, 1.86f),
             Turn(-10f, -26f, 68f), Turn(-8f, -86f, 84f), Turn(-4f, -142f, 96f), 1.71f, 1.15f);
         WrapSupportFinger("middle", wrist, delta, hand, spread, new Vector3(3.52f, -.05f, 1.02f),
