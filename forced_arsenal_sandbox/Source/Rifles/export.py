@@ -12,11 +12,8 @@ vmdl_dir = assets / "models/forced/rifles"
 out = Path(sys.argv[sys.argv.index("--") + 1]).resolve() if "--" in sys.argv else vmdl_dir
 out.mkdir(exist_ok=True, parents=True)
 
-WEAPONS = {
-    "ak47": {
-        "pivots": [(-6, 0, 0), (0, 0, 0), (1, 0, 1), (4, 0, 0), (5, 0, 0), (10, 0, 0), (-4, 0, -1), (-2, 0, -1), (1, 0, -1)],
-    },
-}
+RIFLE_PIVOTS = [(-6, 0, 0), (0, 0, 0), (1, 0, 1), (4, 0, 0), (5, 0, 0), (10, 0, 0), (-4, 0, -1), (-2, 0, -1), (1, 0, -1)]
+WEAPONS = {name: {"pivots": RIFLE_PIVOTS} for name in ("ak47", "m16a4")}
 
 selected = list(WEAPONS.keys())
 if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 2:

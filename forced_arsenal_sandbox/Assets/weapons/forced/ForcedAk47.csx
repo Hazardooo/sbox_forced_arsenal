@@ -21,30 +21,7 @@ public sealed class ForcedAk47 : ArsenalRifle
                   i == 2 ? new Vector3(.56f, -.62f, 1.02f) : new Vector3(.45f, -.34f, .96f))
                : j == 1 ? new Vector3(.18f, .02f, 1.02f) : new Vector3(.16f, .48f, .74f);
 
-    public override float BoltPulse(float kick)
-    {
-        float t = TimeSinceShoot;
-        return Impulse(t / .019f) * (1f - Ease(t, .024f, .083f));
-    }
-
-    public override float RecoilPulse()
-    {
-        float t = TimeSinceShoot;
-        float decay = Math.Max(0f, t - .036f);
-        return Ease(t, .012f, .036f) * MathF.Exp(-29f * decay) * MathF.Cos(31f * decay);
-    }
-
-    public override void PoseAction(GameObject gun, float t, float loose, float outMag, float hand, float rack, float reach, float kick)
-    {
-        // Compensate for the pitch already applied by Animate about the receiver.
-        var shoulder = new Vector3(-16.5f, 0f, -1.6f);
-        var pitch = Turn(kick * (3f - 2f * AimBlend), 0f, 0f);
-        float seat = Pulse(t, .637f, .655f, .655f, .69f);
-        float settle = Pulse(t, .66f, .69f, .69f, .74f);
-        var tap = new Vector3(-.08f * BoltPulse(kick), 0f, .14f * seat - .08f * settle);
-        gun.LocalPosition += gun.LocalRotation * (pitch * shoulder - shoulder + tap);
-        base.PoseAction(gun, t, loose, outMag, hand, rack, reach, kick);
-    }
+    public override Vector3 ShoulderPivot => new Vector3(-16.5f, 0f, -1.6f);
 
     public override Transform MagazinePose(float t, float loose, float outMag)
     {

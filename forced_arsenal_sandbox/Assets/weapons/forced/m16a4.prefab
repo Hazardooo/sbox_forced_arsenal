@@ -42,7 +42,43 @@
         "CanCancelReload": true,
         "ClipMaxSize": 30,
         "DeployTime": 0.38,
-        "DisplayIcon": null,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/m16a4_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
         "DisplayName": "M16A4",
         "DroppedGameObject": {
           "_type": "gameobject",
@@ -201,7 +237,7 @@
           "_type": "gameobject",
           "prefab": "weapons/forced/suppressor.prefab"
         },
-        "Rail": "-0.1,0,1.57",
+        "Rail": "-0.8,0,1.811",
         "IronPart": "04   Carry handle and aperture",
         "__guid": "d07c7a23-441d-475c-b298-a97147491efd"
       }
@@ -285,7 +321,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Muzzle",
-                    "Position": "24.1,0,0.66",
+                    "Position": "23.268,0,0.63",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",
@@ -319,7 +355,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Eject",
-                    "Position": "-1,-0.800000012,0.550000012",
+                    "Position": "0.472,-0.68,0.63",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",

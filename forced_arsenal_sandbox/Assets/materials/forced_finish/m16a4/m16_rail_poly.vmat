@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/forced_finish/m16a4/rail_c.tga"
+ TextureNormal "materials/forced_finish/m16a4/rail_n.tga"
+ TextureRoughness "materials/forced_finish/m16a4/rail_r.tga"
+ g_flMetalness "0.04"
+}
