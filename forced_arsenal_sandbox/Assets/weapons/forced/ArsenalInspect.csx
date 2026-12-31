@@ -68,9 +68,11 @@ public sealed class ArsenalSlots : PanelComponent
 {
     public ArsenalMount Mount { get; set; }
     private Sandbox.UI.Label optic, muzzle, reserve;
-    private Sandbox.UI.Panel dot, menu;
+    private Sandbox.UI.Panel dot, menu, opticLine, opticPin, muzzleLine, muzzlePin;
     private ArsenalWeapon cachedGun;
     private ArsenalPouch cachedPouch;
+    private GameObject cachedViewModel;
+    private BaseWeaponModel cachedModel;
     private int previous = -1;
 
     public void Choose(int slot)
@@ -87,7 +89,14 @@ public sealed class ArsenalSlots : PanelComponent
         return label;
     }
 
-    private void DrawSlot(Sandbox.UI.Label label, int slot, string title, string position, int loose)
+    private Sandbox.UI.Panel MakeMarker(string style)
+    {
+        var panel = menu.AddChild<Sandbox.UI.Panel>();
+        panel.Style.Set("position:absolute; pointer-events:none; " + style);
+        return panel;
+    }
+
+    private void DrawSlot(Sandbox.UI.Label label, int slot, string title, int loose)
     {
         if (!Mount.Supports(slot)) { label.Style.Set("display:none;"); return; }
         bool installed = AttachmentSlot.Has(Mount.Installed, slot);
@@ -96,7 +105,96 @@ public sealed class ArsenalSlots : PanelComponent
         string action = installed ? (carried ? "ЗАПАС ЗАНЯТ" : "СНЯТЬ") : (carried ? "УСТАНОВИТЬ" : "НЕТ В ЗАПАСЕ");
         string color = installed ? "#94d4b8" : (carried ? "#efbe70" : "#92999d");
         label.Text = (installed ? "●  " : "○  ") + title + "    /    " + action;
-        label.Style.Set("position:absolute; " + position + " padding:17px 22px; background-color:rgba(13,18,21,.96); border-left:3px solid " + color + "; color:" + color + "; font-size:17px; font-weight:700; pointer-events:" + (allowed ? "all; cursor:pointer;" : "none;"));
+        label.Style.Set("position:absolute; transform:translateX(-50%); padding:17px 22px; background-color:rgba(13,18,21,.96); border-left:3px solid " + color + "; color:" + color + "; font-size:17px; font-weight:700; pointer-events:" + (allowed ? "all; cursor:pointer;" : "none;"));
+    }
+
+    private bool ProjectAnchor(GameObject gunRoot, Vector3 localOffset, out Vector2 screen)
+    {
+        screen = Vector2.Zero;
+        if (!gunRoot.IsValid() || !Scene.Camera.IsValid()) return false;
+        var worldPos = gunRoot.WorldTransform.PointToWorld(localOffset);
+        var projected = Scene.Camera.PointToScreenNormal(worldPos, out bool behind);
+        if (behind) return false;
+        screen = projected;
+        return true;
+    }
+
+    private void PlaceCallout(Sandbox.UI.Label label, Sandbox.UI.Panel line, Sandbox.UI.Panel pin,
+        Vector2 anchor, float lineSpan, float cardXOverride)
+    {
+        float ax = Math.Clamp(anchor.x, 0.08f, 0.92f);
+        float ay = Math.Clamp(anchor.y, 0.24f, 0.86f);
+        float cardX = Math.Clamp(cardXOverride >= 0f ? cardXOverride : ax, 0.14f, 0.86f);
+        float cardBottomY = Math.Clamp(ay - lineSpan, 0.22f, 0.72f);
+        float height = Math.Max(0.025f, ay - cardBottomY);
+
+        label.Style.Left = Sandbox.UI.Length.Percent(cardX * 100f);
+        label.Style.Bottom = Sandbox.UI.Length.Percent((1f - cardBottomY) * 100f);
+
+        line.Style.Left = Sandbox.UI.Length.Percent(ax * 100f);
+        line.Style.Top = Sandbox.UI.Length.Percent(cardBottomY * 100f);
+        line.Style.Height = Sandbox.UI.Length.Percent(height * 100f);
+
+        pin.Style.Left = Sandbox.UI.Length.Percent(ax * 100f);
+        pin.Style.Top = Sandbox.UI.Length.Percent(ay * 100f);
+    }
+
+    private void UpdateCallouts(ArsenalWeapon gun)
+    {
+        if (cachedViewModel != gun.ViewModel)
+        {
+            cachedViewModel = gun.ViewModel;
+            cachedModel = cachedViewModel.IsValid() ? cachedViewModel.GetComponent<BaseWeaponModel>() : null;
+        }
+
+        GameObject gunRoot = null;
+        GameObject muzzleObj = null;
+        if (cachedModel.IsValid() && cachedModel.MuzzleGameObject.IsValid())
+        {
+            muzzleObj = cachedModel.MuzzleGameObject;
+            gunRoot = muzzleObj.Parent;
+        }
+
+        bool hasOpticSlot = Mount.Supports(AttachmentSlot.Optic);
+        bool hasMuzzleSlot = Mount.Supports(AttachmentSlot.Suppressor);
+
+        var opticPt = new Vector2(0.59f, 0.41f);
+        var muzzlePt = new Vector2(0.23f, 0.36f);
+
+        if (hasOpticSlot && gunRoot.IsValid())
+        {
+            var railOffset = Mount.Rail + Vector3.Up * (Mount.HasOptic ? 2.25f : 0.45f);
+            if (ProjectAnchor(gunRoot, railOffset, out var opticProjected)) opticPt = opticProjected;
+        }
+
+        if (hasMuzzleSlot && gunRoot.IsValid() && muzzleObj.IsValid())
+        {
+            // When installed, MuzzleGameObject sits at the suppressor tip (+5.94 forward); aim at the tube midpoint.
+            var muzzleOffset = Mount.HasSuppressor
+                ? muzzleObj.LocalPosition - Vector3.Forward * 2.95f + Vector3.Up * 0.65f
+                : muzzleObj.LocalPosition + Vector3.Up * 0.45f;
+            if (ProjectAnchor(gunRoot, muzzleOffset, out var muzzleProjected)) muzzlePt = muzzleProjected;
+        }
+
+        // Prevent dual callout cards from colliding horizontally on compact weapons.
+        float opticCardX = -1f;
+        float muzzleCardX = -1f;
+        if (hasOpticSlot && hasMuzzleSlot)
+        {
+            float ox = Math.Clamp(opticPt.x, 0.14f, 0.86f);
+            float mx = Math.Clamp(muzzlePt.x, 0.14f, 0.86f);
+            if (MathF.Abs(ox - mx) < 0.24f)
+            {
+                float mid = (ox + mx) * 0.5f;
+                if (mx <= ox) { muzzleCardX = mid - 0.12f; opticCardX = mid + 0.12f; }
+                else { opticCardX = mid - 0.12f; muzzleCardX = mid + 0.12f; }
+            }
+        }
+
+        if (hasOpticSlot && optic != null && opticLine != null && opticPin != null)
+            PlaceCallout(optic, opticLine, opticPin, opticPt, 0.14f, opticCardX);
+        if (hasMuzzleSlot && muzzle != null && muzzleLine != null && muzzlePin != null)
+            PlaceCallout(muzzle, muzzleLine, muzzlePin, muzzlePt, 0.14f, muzzleCardX);
     }
 
     protected override void OnUpdate()
@@ -126,8 +224,10 @@ public sealed class ArsenalSlots : PanelComponent
             Make(gun.DisplayName + "   /   ОСНАЩЕНИЕ", "left:6%; top:8%; font-size:24px; background-color:#10171bea; padding:12px 20px;");
             Make("C    ОТПУСТИТЬ ДЛЯ ВЫХОДА", "left:6%; bottom:8%; font-size:15px; padding:10px 15px; background-color:#10171bdd;");
 
-            if (Mount.Supports(AttachmentSlot.Optic)) Make("", "left:59%; top:27%; width:1px; height:14%; background-color:#e1e4df;");
-            if (Mount.Supports(AttachmentSlot.Suppressor)) Make("", "left:23%; top:22%; width:1px; height:14%; background-color:#e1e4df;");
+            opticLine = Mount.Supports(AttachmentSlot.Optic) ? MakeMarker("width:1px; background-color:#e1e4df;") : null;
+            opticPin = Mount.Supports(AttachmentSlot.Optic) ? MakeMarker("width:5px; height:5px; border-radius:50%; background-color:#e1e4df; transform:translate(-50%, -50%);") : null;
+            muzzleLine = Mount.Supports(AttachmentSlot.Suppressor) ? MakeMarker("width:1px; background-color:#e1e4df;") : null;
+            muzzlePin = Mount.Supports(AttachmentSlot.Suppressor) ? MakeMarker("width:5px; height:5px; border-radius:50%; background-color:#e1e4df; transform:translate(-50%, -50%);") : null;
 
             if (gun.ShowInspectAmmo)
             {
@@ -152,12 +252,15 @@ public sealed class ArsenalSlots : PanelComponent
 
         int loose = cachedPouch.IsValid() ? cachedPouch.Loose : 0;
         int state = Mount.Inspecting ? loose + 4 * Mount.Installed + 16 : 0;
-        if (state == previous) return;
-        previous = state;
+        if (state != previous)
+        {
+            previous = state;
+            reserve.Text = gun.FormatInspectReserve(Mount, loose);
+            menu.Style.Set(Mount.Inspecting ? "display:flex;" : "display:none;");
+            DrawSlot(optic, AttachmentSlot.Optic, "ПРИЦЕЛ", loose);
+            DrawSlot(muzzle, AttachmentSlot.Suppressor, "ГЛУШИТЕЛЬ", loose);
+        }
 
-        reserve.Text = gun.FormatInspectReserve(Mount, loose);
-        menu.Style.Set(Mount.Inspecting ? "display:flex;" : "display:none;");
-        DrawSlot(optic, AttachmentSlot.Optic, "ПРИЦЕЛ", "left:59%; bottom:73%; transform:translateX(-50%);", loose);
-        DrawSlot(muzzle, AttachmentSlot.Suppressor, "ГЛУШИТЕЛЬ", "left:23%; bottom:78%; transform:translateX(-50%);", loose);
+        if (Mount.Inspecting) UpdateCallouts(gun);
     }
 }

@@ -31,6 +31,9 @@ public class ArsenalPistol : ArsenalWeapon
     public virtual Vector3 MagPivot => new Vector3(-5.16f, 0f, -5.4f);
     public virtual Vector3 MagazineWrist => new Vector3(-6.77f, 1.94f, -6.52f);
     public virtual Vector3 PistolWrist => new Vector3(-8.58f, -1.39f, -3.37f);
+    public virtual Rotation SupportPalm => Turn(-7f, 18f, 40f);
+    public virtual bool LowerBelowFrame => true;
+    public virtual float TriggerRelease => 0f;
 
     private GameObject slide, sights, magazine;
     private Transform previous;
@@ -111,12 +114,20 @@ public class ArsenalPistol : ArsenalWeapon
             var after = before * Turn(-pitchKick * shot + .47f * close - .7f * tap + .32f * release, 0f, .32f * shot);
             gun.LocalPosition += before * pivot - after * pivot + before * new Vector3(-RecoilKickback * shot + .06f * close, 0f, .1f * tap - .045f * release);
             gun.LocalRotation = after;
-            hand = Math.Clamp(Settle((t - .025f) / .154f) - Settle((t - .665f) / .145f), 0f, 1f);
+            if (LowerBelowFrame)
+                hand = Math.Clamp(Settle((t - .025f) / .154f) - Settle((t - .665f) / .145f), 0f, 1f);
         }
 
-        LowerForReload(gun, t);
-        // Keep both hands on the grip until the pistol has cleared the frame.
-        hand *= Pulse(t, .115f, .18f, .70f, .77f);
+        if (LowerBelowFrame)
+        {
+            LowerForReload(gun, t);
+            hand *= Pulse(t, .115f, .18f, .70f, .77f);
+        }
+        else
+        {
+            // Hold the floorplate until the final spring-assisted seating motion finishes.
+            hand = Pulse(t, .035f, .177f, .68f, .83f);
+        }
 
         float travel = SlideTravel(t, locked);
         slide.LocalPosition = new Vector3(-1.52f * travel, 0f, 0f);
@@ -131,17 +142,22 @@ public class ArsenalPistol : ArsenalWeapon
 
         var grasp = pose.Position + pose.Rotation * MagazineWrist;
         var wrist = Mix(SupportWrist, grasp, hand) + new Vector3(.7f, 1.45f, -.5f) * (4f * hand * (1f - hand));
-        var palm = Rotation.Slerp(Turn(-7f, 18f, 40f), pose.Rotation * Turn(-21f, -6f, 91f), hand);
+        var palm = Rotation.Slerp(SupportPalm, pose.Rotation * Turn(-21f, -6f, 91f), hand);
         PoseGrip(wrist, palm, hand);
     }
 
     public void PoseGrip(Vector3 wrist, Rotation palm, float hand)
     {
-        // A low support palm cups the firing hand. Open it before reaching for the magazine.
         Forearm(true, wrist, palm, hand);
+        PoseSupportFingers(wrist, palm, hand);
+        FiringHand(false);
+    }
+
+    public virtual void PoseSupportFingers(Vector3 wrist, Rotation palm, float hand)
+    {
         float release = Ease(hand, 0f, .68f);
         float spread = 4f * hand * (1f - hand);
-        var delta = palm * Turn(-7f, 18f, 40f).Inverse;
+        var delta = palm * SupportPalm.Inverse;
         SupportFinger("thumb", wrist, delta, release, spread, new Vector3(.49f, .59f, 1.31f),
             Turn(-38f, 30f, 102f), Turn(-23f, 10f, 112f), Turn(-7f, -17f, 120f), 1.87f, 1.43f);
         SupportFinger("index", wrist, delta, release, spread, new Vector3(3.21f, 1.83f, 1.29f),
@@ -152,7 +168,6 @@ public class ArsenalPistol : ArsenalWeapon
             Turn(-35f, -32f, 48f), Turn(-48f, -118f, 112f), Turn(-23f, -160f, 138f), 1.85f, 1.19f);
         SupportFinger("pinky", wrist, delta, release, spread, new Vector3(3.34f, -.68f, -.07f),
             Turn(-53f, -53f, 58f), Turn(-53f, -130f, 122f), Turn(-22f, -168f, 147f), 1.49f, .88f);
-        FiringHand(false);
     }
 
     public void SupportFinger(string finger, Vector3 wrist, Rotation delta, float release, float spread,
@@ -180,8 +195,13 @@ public class ArsenalPistol : ArsenalWeapon
         Forearm(false, wrist, revolver ? Turn(-16f, -6f, 79f) : Turn(-8f, -2f, 81f), 0f);
         Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.64f, .96f, .99f),
             Turn(-24f, 36f, -31f), Turn(-7f, 20f, -28f), Turn(22f, 3f, -32f), 1.87f, 1.43f);
+        float straight = TriggerRelease;
+        // Clear the guard laterally before the index finger rises along the frame.
+        float lift = Ease(straight, .5f, 1f);
         Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, revolver ? 2.12f : 1.82f),
-            Turn(-2f, 6f, 74f), Turn(3f, 27f, 73f), Turn(12f, 66f, 79f), 1.71f, 1.15f);
+            Turn(-2f - 18f * lift, 6f - 9f * straight, 74f),
+            Turn(3f - 11f * lift, 27f - 25f * straight, 73f),
+            Turn(12f - 14f * lift, 66f - 56f * straight, 79f), 1.71f, 1.15f);
         GripFinger("middle", revolver ? -3.96f : -2.96f, revolver ? -3.16f : -2.94f, 2.12f);
         GripFinger("ring", revolver ? -4.27f : -3.24f, revolver ? -4.01f : -3.81f, 1.84f);
         GripFinger("pinky", revolver ? -4.45f : -3.52f, revolver ? -4.84f : -4.65f, 1.5f);
