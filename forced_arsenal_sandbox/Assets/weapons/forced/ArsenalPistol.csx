@@ -9,6 +9,9 @@ public class ArsenalPistol : ArsenalWeapon
     public override float SightHeight => 1.683f;
     public override float KickScale => UseWristRecoil ? 0f : .91f;
     public override Vector3 SupportWrist => new Vector3(-8.57f, -.21f, -5.52f);
+    // Low-ready sprint dip: keeps the slide readable at bottom-right while tucking wrists below the screen edge.
+    public override Vector3 SprintOffset => new Vector3(.2f, -.25f, -2.65f);
+    public override Angles SprintAngles => new Angles(18f, 12f, 8f);
 
     public override string FormatInspectReserve(ArsenalMount mount, int loose)
     {
@@ -34,6 +37,12 @@ public class ArsenalPistol : ArsenalWeapon
     public virtual Rotation SupportPalm => Turn(-7f, 18f, 40f);
     public virtual bool LowerBelowFrame => true;
     public virtual float TriggerRelease => 0f;
+
+    // Shared 2-bone IK defaults calibrated for compact 0.75-0.77 viewmodel-scale pistols.
+    public static readonly ArmIkConfig PistolSupportArm = new ArmIkConfig(
+        new Vector3(-2f, 4.5f, -8.6f), new Vector3(.05f, .46f, -.91f));
+    public static readonly ArmIkConfig PistolTriggerArm = new ArmIkConfig(
+        new Vector3(-3.7f, -6f, -8f), new Vector3(0f, -.55f, -1f));
 
     private GameObject slide, sights, magazine;
     private Transform previous;
@@ -189,16 +198,61 @@ public class ArsenalPistol : ArsenalWeapon
             delta * a, delta * b, delta * c, first, second);
     }
 
+    // Compact overlapping-thumb two-hand support grip ("пальчик на пальчик") matching stock s&box 1911 framing.
+    public void PoseThumbsForwardSupport(Vector3 wrist, Rotation palm, float hand)
+    {
+        var basis = Rotation.Slerp(SupportPalm, Turn(-21f, -6f, 91f), hand);
+        var delta = palm * basis.Inverse;
+        float spread = 4f * hand * (1f - hand);
+        // Support thumb sits snugly tucked underneath the firing thumb along the left frame.
+        WrapSupportFinger("thumb", wrist, delta, hand, spread, new Vector3(.62f, .38f, 1.32f),
+            Turn(-46f, -4f, 102f), Turn(-34f, -6f, 108f), Turn(-18f, -4f, 114f), 1.87f, 1.43f);
+        WrapSupportFinger("index", wrist, delta, hand, spread, new Vector3(3.38f, .42f, 1.86f),
+            Turn(-10f, -26f, 68f), Turn(-8f, -86f, 84f), Turn(-4f, -142f, 96f), 1.71f, 1.15f);
+        WrapSupportFinger("middle", wrist, delta, hand, spread, new Vector3(3.52f, -.05f, 1.02f),
+            Turn(-12f, -33f, 64f), Turn(-12f, -98f, 88f), Turn(-6f, -154f, 102f), 2.13f, 1.3f);
+        WrapSupportFinger("ring", wrist, delta, hand, spread, new Vector3(3.36f, -.52f, .24f),
+            Turn(-13f, -36f, 60f), Turn(-16f, -104f, 90f), Turn(-10f, -156f, 108f), 1.85f, 1.19f);
+        WrapSupportFinger("pinky", wrist, delta, hand, spread, new Vector3(3.00f, -.92f, -.48f),
+            Turn(-16f, -40f, 58f), Turn(-20f, -106f, 92f), Turn(-12f, -158f, 112f), 1.49f, .88f);
+    }
+
+    // Rotate the thumb along the flat of the magazine and curl the fingers around its front edge.
+    public void WrapSupportFinger(string finger, Vector3 wrist, Rotation delta, float hand, float spread,
+        Vector3 offset, Rotation a, Rotation b, Rotation c, float first, float second)
+    {
+        bool thumb = finger == "thumb";
+        float wrap = Ease(hand, .04f, .94f);
+        var root = thumb ? Turn(-19f, -19f, 100f) : Turn(-9f, -62f, 78f);
+        var middle = thumb ? Turn(-7f, -5f, 108f) : Turn(-4f, -144f, 96f);
+        var tip = thumb ? Turn(5f, 1f, 114f) : Turn(5f, -178f, 106f);
+        var open = Turn(0f, thumb ? 15f : 47f, 0f);
+        var fan = Rotation.Slerp(Rotation.Identity, open, spread);
+        Finger(finger + "_0_L", finger + "_1_L", finger + "_2_L", wrist + delta * offset,
+            delta * Rotation.Slerp(a, root, wrap),
+            delta * fan * Rotation.Slerp(b, middle, wrap),
+            delta * fan * fan * Rotation.Slerp(c, tip, wrap), first, second);
+    }
+
     public void FiringHand(bool revolver)
     {
         var wrist = revolver ? new Vector3(-9.01f, -1.32f, -3.99f) : PistolWrist;
-        Forearm(false, wrist, revolver ? Turn(-16f, -6f, 79f) : Turn(-8f, -2f, 81f), 0f);
-        Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.64f, .96f, .99f),
-            Turn(-24f, 36f, -31f), Turn(-7f, 20f, -28f), Turn(22f, 3f, -32f), 1.87f, 1.43f);
+        Forearm(false, wrist, revolver ? Turn(-16f, -6f, 79f) : Turn(-14f, -4f, 84f), 0f);
+        if (revolver)
+        {
+            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.64f, .96f, .99f),
+                Turn(-24f, 36f, -31f), Turn(-7f, 20f, -28f), Turn(22f, 3f, -32f), 1.87f, 1.43f);
+        }
+        else
+        {
+            // Arch the firing thumb cleanly over and onto the support thumb ("thumb-over-thumb").
+            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.58f, .92f, 1.16f),
+                Turn(-26f, 34f, -28f), Turn(-8f, 22f, -22f), Turn(10f, 12f, -20f), 1.87f, 1.43f);
+        }
         float straight = TriggerRelease;
         // Clear the guard laterally before the index finger rises along the frame.
         float lift = Ease(straight, .5f, 1f);
-        Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, revolver ? 2.12f : 1.82f),
+        Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, revolver ? 2.12f : 1.72f),
             Turn(-2f - 18f * lift, 6f - 9f * straight, 74f),
             Turn(3f - 11f * lift, 27f - 25f * straight, 73f),
             Turn(12f - 14f * lift, 66f - 56f * straight, 79f), 1.71f, 1.15f);

@@ -41,6 +41,8 @@ public class ArsenalWeapon : IronSightsWeapon
     public virtual Rotation InspectRotation() => Turn(-14f, 49f, 6f);
     public virtual Vector3 ReloadOffset => new Vector3(3.7f, .32f, 3.1f);
     public virtual Angles ReloadAngles => new Angles(-3f, 10f, 19f);
+    public virtual Vector3 SprintOffset => new Vector3(1f, 1f, -1.7f);
+    public virtual Angles SprintAngles => new Angles(24f, 28f, 19f);
 
     // Arm IK configuration. Modern weapons use 2-bone elbow IK matching stock s&box arms.
     public virtual bool UseElbowIk => false;
@@ -167,14 +169,15 @@ public class ArsenalWeapon : IronSightsWeapon
         var pos = Mix(HipPosition, AimPosition(height), aim);
         pos += new Vector3(-1.3f * kick, MathF.Sin(phase) * .31f * sway, .25f * MathF.Cos(phase * 2f) * sway + .036f * MathF.Sin(Time.Now * 2f) * (1f - aim));
         pos += ReloadOffset * pose + new Vector3(.35f, -.2f, .19f) * snap;
-        pos += new Vector3(1f, 1f, -1.7f) * down + new Vector3(1f, -2f, -10f) * drop;
+        pos += SprintOffset * down + new Vector3(1f, -2f, -10f) * drop;
         pos += new Vector3(-.72f, .35f, -.6f) * outMag + new Vector3(-.62f, 0f, -.12f) * rack;
 
         var reloadRot = ReloadAngles;
+        var sprintRot = SprintAngles;
         var rot = Turn(
-            HipPitch * (1f - aim) - kick * (3f - 2f * aim) + down * 24f + drop * 32f + reloadRot.pitch * pose + 2f * snap + 3f * outMag - 1.6f * rack,
-            HipYaw * (1f - aim) + down * 28f + drop * 17f + reloadRot.yaw * pose - 11f * cant,
-            down * 19f + reloadRot.roll * pose + drop * 28f - 43f * cant);
+            HipPitch * (1f - aim) - kick * (3f - 2f * aim) + sprintRot.pitch * down + drop * 32f + reloadRot.pitch * pose + 2f * snap + 3f * outMag - 1.6f * rack,
+            HipYaw * (1f - aim) + sprintRot.yaw * down + drop * 17f + reloadRot.yaw * pose - 11f * cant,
+            sprintRot.roll * down + reloadRot.roll * pose + drop * 28f - 43f * cant);
 
         // Keep both wrists in receiver space for the whole inspection transition.
         bool inspecting = InspectActive;

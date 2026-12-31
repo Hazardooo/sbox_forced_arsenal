@@ -50,11 +50,15 @@ public static class ArsenalRig
         float scale = gun.LocalScale.x;
         var camShoulder = gun.LocalRotation.Inverse * (config.Shoulder - gun.LocalPosition) / scale;
         var adsShoulder = hipRotation.Inverse * (config.Shoulder - hipPosition) / scale;
-        var shoulder = ArsenalCurves.Mix(camShoulder, adsShoulder, aimBlend);
+        // Track the weapon frame not only in ADS, but also during large rotations (inspect, sprint, reload, wall-ready)
+        // so wrists never kink sideways when the gun turns across the screen.
+        float rotDeg = hipRotation.Distance(gun.LocalRotation);
+        float track = Math.Max(aimBlend, ArsenalCurves.Ease(rotDeg, 4f, 20f));
+        var shoulder = ArsenalCurves.Mix(camShoulder, adsShoulder, track);
 
         var camPole = (gun.LocalRotation.Inverse * config.ElbowPole).Normal;
         var adsPole = (hipRotation.Inverse * config.ElbowPole).Normal;
-        var poleDir = ArsenalCurves.Mix(camPole, adsPole, aimBlend).Normal;
+        var poleDir = ArsenalCurves.Mix(camPole, adsPole, track).Normal;
 
         var toWrist = wrist - shoulder;
         float dist = toWrist.Length;

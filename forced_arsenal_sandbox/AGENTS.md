@@ -10,8 +10,8 @@
 | Оружие | Класс скрипта | Категория | Глушитель | Прицел | Текущий уровень модели |
 | --- | --- | --- | :---: | :---: | --- |
 | АК-47 | `ForcedAk47 : ArsenalRifle` | Автомат | Нет | Нет | **Эталон** (Blender + PBR + 2-костная IK + HUD-иконка) |
-| Glock-17 | `ForcedGlock17 : ArsenalPistol` | Пистолет | Нет | Нет | Blender + PBR (добавить HUD-иконку) |
-| USP | `ForcedUsp : ArsenalPistol` | Пистолет | Да | Нет | Blender + PBR (добавить HUD-иконку) |
+| Glock-17 | `ForcedGlock17 : ArsenalPistol` | Пистолет | Нет | Нет | Blender + PBR + 2-костная IK + HUD-иконка |
+| USP | `ForcedUsp : ArsenalPistol` | Пистолет | Да | Нет | Blender + PBR + 2-костная IK + HUD-иконка |
 | Magnum | `ForcedMagnum : ArsenalPistol` | Револьвер | Нет | Нет | Blender + PBR (добавить HUD-иконку) |
 | M16A4 | `ForcedM16A4 : ArsenalRifle` | Автомат | Да | Голограф | Legacy `MeshComponent` (перевести на стандарт АК-47) |
 | AWP | `ForcedAwp : ArsenalRifle` | Снайперка | Да | Встроенная оптика | Legacy `MeshComponent` (перевести на стандарт АК-47) |
