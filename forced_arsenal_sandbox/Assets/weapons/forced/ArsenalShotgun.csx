@@ -1,13 +1,12 @@
-// Input edge shared by shotguns. The host still owns ammo and shell insertion.
-public class ArsenalShotgun : ArsenalRifle
+// Base class for manual/single-trigger shotguns (pump and break-action).
+public class ArsenalShotgun : ArsenalWeapon
 {
     public override int ModeCount => 1;
-    public override bool ManualRack => false;
     private bool triggerHeld;
 
     protected override void OnControl()
     {
-        if(!Input.Down("attack1")) triggerHeld=false;
+        if (!Input.Down("attack1")) triggerHeld = false;
         base.OnControl();
     }
 
@@ -15,7 +14,7 @@ public class ArsenalShotgun : ArsenalRifle
 
     public override void PrimaryAttack()
     {
-        triggerHeld=true;
+        triggerHeld = true;
         base.PrimaryAttack();
     }
 }

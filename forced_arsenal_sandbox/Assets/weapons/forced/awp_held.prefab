@@ -1,0 +1,197 @@
+{
+  "RootObject": {
+    "__guid": "d61f47f8-2912-50db-bca2-fc4aa91883ea",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "awp_held",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "Sandbox.BaseWeaponModel",
+        "__guid": "362f46d8-658d-580f-be8b-157a907f26e9",
+        "__enabled": true,
+        "Flags": 0,
+        "DeploySound": null,
+        "EjectBrass": {
+          "_type": "gameobject",
+          "prefab": "prefabs/effects/default_brasseject.prefab"
+        },
+        "MuzzleEffect": {
+          "_type": "gameobject",
+          "prefab": "prefabs/effects/default_muzzleflash.prefab"
+        },
+        "MuzzleGameObject": {
+          "_type": "gameobject",
+          "go": "f4f4f0de-4630-5d5b-b00f-ce311ccac815"
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "Renderer": null,
+        "ShellEjectGameObject": {
+          "_type": "gameobject",
+          "go": "00a662bf-fa01-53f1-bf2e-f0bbcd9fb306"
+        },
+        "TracerEffect": {
+          "_type": "gameobject",
+          "prefab": "prefabs/effects/default_tracer.prefab"
+        }
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "cec9d6a7-4fde-5bf1-8b21-f66e99f5ffda",
+        "__version": 2,
+        "__Prefab": "weapons/forced/awp_body.prefab",
+        "__PrefabInstancePatch": {
+          "AddedObjects": [
+            {
+              "Id": {
+                "Type": "GameObject",
+                "IdValue": "f4f4f0de-4630-5d5b-b00f-ce311ccac815"
+              },
+              "Parent": {
+                "Type": "GameObject",
+                "IdValue": "8a6d8734-c524-5f43-be57-d1c174e12943"
+              },
+              "PreviousElement": {
+                "Type": "GameObject",
+                "IdValue": "0faf7a1d-ae7f-5adb-8cfe-0be57bf0fb6a"
+              },
+              "ContainerProperty": "Children",
+              "IsContainerArray": true,
+              "Data": {
+                "__guid": "f4f4f0de-4630-5d5b-b00f-ce311ccac815",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Muzzle",
+                "Position": "30.2,0,0.66",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": []
+              }
+            },
+            {
+              "Id": {
+                "Type": "GameObject",
+                "IdValue": "00a662bf-fa01-53f1-bf2e-f0bbcd9fb306"
+              },
+              "Parent": {
+                "Type": "GameObject",
+                "IdValue": "8a6d8734-c524-5f43-be57-d1c174e12943"
+              },
+              "PreviousElement": {
+                "Type": "GameObject",
+                "IdValue": "f4f4f0de-4630-5d5b-b00f-ce311ccac815"
+              },
+              "ContainerProperty": "Children",
+              "IsContainerArray": true,
+              "Data": {
+                "__guid": "00a662bf-fa01-53f1-bf2e-f0bbcd9fb306",
+                "__version": 2,
+                "Flags": 0,
+                "Name": "Eject",
+                "Position": "-1,-0.800000012,0.550000012",
+                "Rotation": "0,0,0,1",
+                "Scale": "1,1,1",
+                "Tags": "",
+                "Enabled": true,
+                "NetworkMode": 2,
+                "NetworkFlags": 0,
+                "NetworkOrphaned": 0,
+                "NetworkTransmit": true,
+                "OwnerTransfer": 1,
+                "Components": [],
+                "Children": []
+              }
+            }
+          ],
+          "RemovedObjects": [],
+          "PropertyOverrides": [
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "8a6d8734-c524-5f43-be57-d1c174e12943"
+              },
+              "Property": "Name",
+              "Value": "AWP visual"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "8a6d8734-c524-5f43-be57-d1c174e12943"
+              },
+              "Property": "Position",
+              "Value": "3.03,-0.2,1.14"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "8a6d8734-c524-5f43-be57-d1c174e12943"
+              },
+              "Property": "Rotation",
+              "Value": "0,0.00873,0,0.99996"
+            },
+            {
+              "Target": {
+                "Type": "GameObject",
+                "IdValue": "665fef69-b415-5d81-b1f5-f53211ea6e80"
+              },
+              "Property": "Scale",
+              "Value": "1,1,1"
+            }
+          ],
+          "MovedObjects": []
+        },
+        "__PrefabIdToInstanceId": {
+          "8a6d8734-c524-5f43-be57-d1c174e12943": "cec9d6a7-4fde-5bf1-8b21-f66e99f5ffda",
+          "665fef69-b415-5d81-b1f5-f53211ea6e80": "36569acb-2087-5443-81a5-af1cbb4d56bf",
+          "1372a67c-f9d0-5ca0-9265-7741d4c9e26a": "17b7c7d2-5754-592b-93a6-13f84890ddc0",
+          "16846b47-0fe5-5b33-b793-115c77a11e5e": "b5529ea7-1de1-5bc6-b241-372cbb06b118",
+          "3cc53edf-e6cd-5a1f-92cd-8e2b06dd1269": "341916af-6389-5dfb-8742-39b96b2ee3f5",
+          "d0ecb45c-5f94-5652-a1d3-646649bb5951": "09f140d4-0843-5c51-955d-e748a061275b",
+          "51640ce1-eab7-54c0-8caf-f41521cc6e19": "7d49385b-f7de-5b66-b8da-ae7e961f1773",
+          "fd14ab37-06e5-5ccd-9739-99ed7dcf4508": "3b7976a3-ef3a-587b-837c-8e61c9285152",
+          "0fdf4473-78a9-5c8b-88aa-618b0321ecde": "9c89ece8-93d1-52c1-8077-00041a86a900",
+          "0faf7a1d-ae7f-5adb-8cfe-0be57bf0fb6a": "845b935f-6950-55f7-a691-072e227e1545",
+          "2b57d95f-e6cf-51fa-b8b6-e265fc35d8e0": "20e18516-0458-5eae-ab9d-a9fecdb970c9",
+          "60b7bce3-f78a-5a5b-9411-0fc54caa8ed7": "b0ff282a-6b7e-5ee7-9b6f-b00c104ed397",
+          "924290c3-0669-5f36-9050-11a95906b9f3": "ecf514fb-e066-58fb-adb0-341f8547e8e8",
+          "d7f70338-60e0-55e9-8b0f-ee88955b4ab0": "8ee38c35-59c4-5c92-9fb7-d5c08cbac514",
+          "a5dfef01-b84c-522a-9b8c-197a5f4cbfab": "d6e7fd7c-5230-5a5c-8394-68e41331f97f",
+          "ba456955-96fe-5d9f-89d2-f90500eaf93b": "de3b092e-4637-5499-ab86-9965862c7540",
+          "a87b2114-a72c-53d7-ac0b-e03f428b3420": "c48a8f99-2080-5422-bd94-0099bf89398c",
+          "881c5d92-2aa4-5b24-92e1-e3eafe4bc8af": "1aa386bd-0974-5ef3-8094-91e131e07b31",
+          "27f294ba-eb1e-5e55-898e-8d08c4cfdac6": "b9a35e26-843f-5500-9446-01f1f4587386"
+        }
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

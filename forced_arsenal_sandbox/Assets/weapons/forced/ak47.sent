@@ -8,7 +8,7 @@
     "Path": "weapons/forced/ak47.prefab"
   },
   "Title": "АК-47",
-  "Description": "АК-47 с механическим прицелом. B — сменить режим огня.",
+  "Description": "АК-47 с механическим прицелом. H — сменить режим огня.",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

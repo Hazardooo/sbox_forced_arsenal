@@ -31,7 +31,7 @@ Layer0
 	TextureNormal "materials/m16/grain_normal.tga"
 
 	//---- Roughness ----
-	TextureRoughness "materials/ak47/rough.tga"
+	TextureRoughness "materials/m16/finish.tga"
 
 	//---- Texture Coordinates ----
 	g_nScaleTexCoordUByModelScaleAxis "0"

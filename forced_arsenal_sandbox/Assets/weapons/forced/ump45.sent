@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "b3b26891-4050-5207-a244-49a940bc794b",
+    "Path": "weapons/forced/ump45.prefab"
+  },
+  "Title": "UMP-45",
+  "Description": "Пистолет-пулемёт госслужб. H — автоматический или одиночный огонь. C — глушитель и голографический прицел.",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

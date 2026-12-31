@@ -1,14 +1,7 @@
 [Title("M16A4")]
 public sealed class ForcedM16A4 : ArsenalRifle
 {
-    public override float SightHeight
-    {
-        get
-        {
-            var mount=GetComponent<ArsenalMount>();
-            return mount.IsValid() && (mount.Installed & 1)!=0 ? 3.45f : 3.14f;
-        }
-    }
+    public override float SightHeight => 3.14f;
     public override float KickScale => .72f;
     public override bool ManualRack => false;
     public override Vector3 SupportWrist => new Vector3(6.25f,2.31f,-2.06f);

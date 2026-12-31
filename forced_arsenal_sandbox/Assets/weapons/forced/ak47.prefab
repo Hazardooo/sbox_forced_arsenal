@@ -42,7 +42,43 @@
         "CanCancelReload": true,
         "ClipMaxSize": 30,
         "DeployTime": 0.38,
-        "DisplayIcon": null,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/ak47_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
         "DisplayName": "АК-47",
         "DroppedGameObject": {
           "_type": "gameobject",
@@ -133,7 +169,7 @@
         "__guid": "1c7ae1f2-5ead-4400-9208-5dd7c6ac5527",
         "__enabled": true,
         "Flags": 0,
-        "Center": "0,0,-3",
+        "Center": "0.59,-0.39,-2.81",
         "ColliderFlags": 0,
         "Elasticity": null,
         "Friction": null,
@@ -149,7 +185,7 @@
         "OnTriggerEnter": null,
         "OnTriggerExit": null,
         "RollingResistance": null,
-        "Scale": "35,2.4000001,10",
+        "Scale": "34.25,2.3,9.64",
         "Static": false,
         "Surface": null,
         "SurfaceVelocity": "0,0,0"
@@ -189,6 +225,15 @@
         "RigidbodyFlags": 0,
         "SleepThreshold": 2,
         "StartAsleep": false
+      },
+      {
+        "__type": "ArsenalMount",
+        "__enabled": true,
+        "Optic": null,
+        "Suppressor": null,
+        "Rail": "0,0,1.62",
+        "IronPart": "04   Rear sight",
+        "__guid": "96f24d41-0f3c-4801-822a-e7c160f82eda"
       }
     ],
     "Children": [
@@ -270,7 +315,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Muzzle",
-                    "Position": "18,0,0",
+                    "Position": "17.716535,0,0",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",
@@ -304,7 +349,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Eject",
-                    "Position": "-1,-0.800000012,0.550000012",
+                    "Position": "1.22,-0.67,0.79",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",

@@ -3,9 +3,12 @@
   "IsMountAvailable": true,
   "PreviewIcon": null,
   "PreviewModel": null,
-  "Prefab": "weapons/forced/m16a4.prefab",
+  "Prefab": {
+    "Id": "3a591fc7-8676-45f5-85ee-1b6fb91145d7",
+    "Path": "weapons/forced/m16a4.prefab"
+  },
   "Title": "M16A4",
-  "Description": "B — автоматический, одиночный, очередь по три.",
+  "Description": "H — автоматический, одиночный, очередь по три.",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

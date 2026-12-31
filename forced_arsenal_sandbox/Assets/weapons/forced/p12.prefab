@@ -190,6 +190,21 @@
         "RigidbodyFlags": 0,
         "SleepThreshold": 2,
         "StartAsleep": false
+      },
+      {
+        "__type": "ArsenalMount",
+        "__enabled": true,
+        "Optic": {
+          "_type": "gameobject",
+          "prefab": "weapons/forced/reflex.prefab"
+        },
+        "Suppressor": {
+          "_type": "gameobject",
+          "prefab": "weapons/forced/suppressor.prefab"
+        },
+        "Rail": "-0.5,0,1.52",
+        "IronPart": "04   Aperture",
+        "__guid": "d3a86386-2f66-4f41-ab17-628d89a90ae2"
       }
     ],
     "Children": [
