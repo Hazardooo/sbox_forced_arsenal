@@ -103,6 +103,7 @@ public sealed class ArsenalMount : Component
             r.RenderOptions.Game = false;
             r.RenderOptions.Overlay = true;
             if (r is MeshComponent mesh) mesh.RenderType = ModelRenderer.ShadowRenderType.Off;
+            if (r is ModelRenderer model) model.RenderType = ModelRenderer.ShadowRenderType.Off;
         }
     }
 

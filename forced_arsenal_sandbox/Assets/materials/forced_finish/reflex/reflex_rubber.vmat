@@ -1,0 +1,9 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/forced_finish/reflex/reflex_c.tga"
+ TextureNormal "materials/forced_finish/reflex/reflex_n.tga"
+ g_flRoughness "0.82"
+ TextureRoughness "materials/forced_finish/reflex/reflex_r.tga"
+ g_flMetalness "0"
+}
