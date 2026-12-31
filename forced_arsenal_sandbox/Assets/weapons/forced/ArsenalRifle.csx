@@ -8,6 +8,7 @@ public class ArsenalRifle : ArsenalWeapon
 
     public override bool ManualRack => true;
     public virtual Rotation SupportPalm => Turn(0f, -49f, 5f);
+    public virtual Vector3 MagazineWrist => new Vector3(-1.54f, 1.84f, -5.01f);
     public virtual Vector3 ShoulderPivot => Vector3.Zero;
     public virtual float BoltPulse(float kick)
     {
@@ -58,7 +59,6 @@ public class ArsenalRifle : ArsenalWeapon
 
         // Skinning applies the wrist pose on the next animation tick.
         // Present the matching local transform, skipping the queue on cancel.
-        var gripPoint = new Vector3(-1.54f, 1.84f, -5.01f);
         var gripRotation = Turn(-21f, -6f, 91f);
         bool showPrevious = IsReloading && pendingPose;
         magazine.LocalPosition = showPrevious ? pendingMag : mag;
@@ -67,14 +67,19 @@ public class ArsenalRifle : ArsenalWeapon
         pendingRotation = magRot;
         pendingPose = IsReloading;
 
-        bolt.LocalPosition = new Vector3(1f - 2.67f * Math.Max(cycle, rack), 0f, 1f);
+        PoseBolt(bolt, cycle, rack);
 
-        var grasp = mag + magRot * gripPoint;
+        var grasp = mag + magRot * MagazineWrist;
         var wrist = Mix(SupportWrist, grasp, hand) + new Vector3(.25f, 1.63f, -1.43f) * (4f * hand * (1f - hand));
         var palm = Rotation.Slerp(SupportPalm, magRot * gripRotation, hand);
         Arm(true, wrist, palm, 4f * hand * (1f - hand), hand);
 
         PoseFiringHand(rack, reach);
+    }
+
+    public virtual void PoseBolt(GameObject carrier, float cycle, float rack)
+    {
+        carrier.LocalPosition = new Vector3(1f - 2.67f * Math.Max(cycle, rack), 0f, 1f);
     }
 
     public virtual void PoseFiringHand(float rack, float reach)
