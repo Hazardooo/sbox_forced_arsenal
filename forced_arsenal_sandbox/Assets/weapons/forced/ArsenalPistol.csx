@@ -234,25 +234,29 @@ public class ArsenalPistol : ArsenalWeapon
             delta * fan * fan * Rotation.Slerp(c, tip, wrap), first, second);
     }
 
-    public void FiringHand(bool revolver)
+    public virtual void PoseFiringThumb(Vector3 wrist, bool revolver)
     {
-        var wrist = revolver ? new Vector3(-9.01f, -1.32f, -3.99f) : PistolWrist;
-        Forearm(false, wrist, revolver ? Turn(-16f, -6f, 79f) : Turn(-14f, -4f, 84f), 0f);
         if (revolver)
         {
-            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.64f, .96f, .99f),
-                Turn(-24f, 36f, -31f), Turn(-7f, 20f, -28f), Turn(22f, 3f, -32f), 1.87f, 1.43f);
+            // Arch the firing thumb cleanly over the support thumb behind the cylinder latch.
+            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.62f, .96f, 1.24f),
+                Turn(-26f, 34f, -26f), Turn(-8f, 22f, -20f), Turn(8f, 10f, -18f), 1.87f, 1.43f);
+            return;
         }
-        else
-        {
-            // Arch the firing thumb cleanly over and onto the support thumb ("thumb-over-thumb").
-            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.58f, .92f, 1.16f),
-                Turn(-26f, 34f, -28f), Turn(-8f, 22f, -22f), Turn(10f, 12f, -20f), 1.87f, 1.43f);
-        }
+        // Arch the firing thumb cleanly over and onto the support thumb ("thumb-over-thumb").
+        Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.58f, .92f, 1.16f),
+            Turn(-26f, 34f, -28f), Turn(-8f, 22f, -22f), Turn(10f, 12f, -20f), 1.87f, 1.43f);
+    }
+
+    public void FiringHand(bool revolver)
+    {
+        var wrist = PistolWrist;
+        Forearm(false, wrist, revolver ? Turn(-15f, -5f, 81f) : Turn(-14f, -4f, 84f), 0f);
+        PoseFiringThumb(wrist, revolver);
         float straight = TriggerRelease;
         // Clear the guard laterally before the index finger rises along the frame.
         float lift = Ease(straight, .5f, 1f);
-        Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, revolver ? 2.12f : 1.72f),
+        Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, revolver ? 2.02f : 1.72f),
             Turn(-2f - 18f * lift, 6f - 9f * straight, 74f),
             Turn(3f - 11f * lift, 27f - 25f * straight, 73f),
             Turn(12f - 14f * lift, 66f - 56f * straight, 79f), 1.71f, 1.15f);
