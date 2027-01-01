@@ -1,0 +1,352 @@
+{
+  "RootObject": {
+    "__guid": "00068d10-1366-5aa9-967b-33aec95ee437",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "ump45_body",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "fd4a35bd-553d-5acc-9b0f-1231eede0fd5",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "01   Folding stock and hinge",
+        "Position": "-6,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "74f190a9-333a-54c9-91d5-a02ea13ec239",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_stock.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "0124b2a7-e576-5a30-9b3f-bf1134c2a388",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "02   Polymer receiver and rail",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7b9895ac-8f55-52d8-8a4d-304f3b8c6999",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_receiver.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "e1e9c9a4-b649-5d1c-b9d3-162237607e73",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "03   Bolt carrier",
+        "Position": "1,0,1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "d0754676-5220-50b1-9630-c2b2d83da741",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_carrier.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "3b148d4f-9963-5183-a470-62b5551d33d8",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "04   Aperture and hooded post",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "999bd410-8436-5497-be56-0e920f578b16",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_sight.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "b50cad79-4c0f-5c32-8f20-b0caf522abfd",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "05   Vented handguard and charging handle",
+        "Position": "5,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "5bc7811d-ba6e-53de-8b5c-4de419c1d82a",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_forearm.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "baa98f85-6804-5a5e-8c97-80921004b1cb",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "06   Barrel and collar",
+        "Position": "10,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "e4aba958-8d25-5cb5-8646-30fa553349a6",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_barrel.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "1564bf1a-978d-5ad9-9562-6741a6c68ef7",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "07   Stippled grip",
+        "Position": "-4,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "afa04053-fe15-55ed-96bc-c127489ad144",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_grip.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "0a7fecb6-42e1-5a15-a79c-ae8643d0ecfb",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "08   Fire controls and magazine well",
+        "Position": "-2,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7b4e580a-11f3-5a9e-8210-c75642c9f3b1",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_controls.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "c978fc39-2d59-58b7-aa05-95caf4c4f43c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "09   Magazine",
+        "Position": "1,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "1c6f9898-1403-590a-9b27-2c68616c81db",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Path": "models/hazarms/rifles/ump45_magazine.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

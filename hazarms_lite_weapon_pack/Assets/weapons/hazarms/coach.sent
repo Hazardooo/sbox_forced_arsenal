@@ -1,0 +1,13 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": "weapons/hazarms/coach.prefab",
+  "Title": "#hazarms.coach.title",
+  "Description": "#hazarms.coach.description",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

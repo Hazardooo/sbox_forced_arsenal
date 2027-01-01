@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/ak47/grip_c.tga"
+ TextureNormal "materials/hazarms/ak47/grip_n.tga"
+ TextureRoughness "materials/hazarms/ak47/grip_r.tga"
+ g_flMetalness "0.72"
+}

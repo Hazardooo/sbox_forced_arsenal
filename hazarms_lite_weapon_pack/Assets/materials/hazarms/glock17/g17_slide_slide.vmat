@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/glock17/slide_c.tga"
+ TextureNormal "materials/hazarms/glock17/slide_n.tga"
+ TextureRoughness "materials/hazarms/glock17/slide_r.tga"
+ g_flMetalness "0.78"
+}

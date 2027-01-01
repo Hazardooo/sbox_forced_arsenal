@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/magnum/body_c.tga"
+ TextureNormal "materials/hazarms/magnum/body_n.tga"
+ TextureRoughness "materials/hazarms/magnum/body_r.tga"
+ g_flMetalness "0.87"
+}

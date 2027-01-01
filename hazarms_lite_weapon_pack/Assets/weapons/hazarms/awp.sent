@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "ae0e9700-1ca4-51d1-ae0d-e59c75afec5f",
+    "Path": "weapons/hazarms/awp.prefab"
+  },
+  "Title": "AWP",
+  "Description": "#hazarms.awp.description",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

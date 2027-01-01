@@ -1,0 +1,361 @@
+{
+  "RootObject": {
+    "__guid": "90bfdb67-4706-5d60-865d-f824d844fb36",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "usp_body",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "0.77,0.77,0.77",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "2a23ac6d-cb84-563b-b283-c00385db244b",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Frame and accessory rail",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "a77209e4-7fbd-50c1-87a7-b9ba297f0031",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "88cfe5cc-1ef3-5c0b-a04f-ce32f6c50ca1",
+              "Path": "models/hazarms/sidearms/usp_frame.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "25288c14-e232-5bf2-8f6c-3d68b4b9b492",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Pins and controls",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "f4b9c8ed-2056-5719-a6cd-8dfc9d058a26",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "d3b41e06-12df-549d-bac6-0d2a74fc6c2d",
+              "Path": "models/hazarms/sidearms/usp_controls.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "b6a911d3-a1cb-5a3e-ba30-69150d11b17d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Slide",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "a6430a17-b7a5-5b53-89f3-a33c33157162",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "8b8b4cfd-41cd-5487-922f-af64ceb2f9ee",
+              "Path": "models/hazarms/sidearms/usp_slide.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "aa112eb1-16e3-533b-a39a-c990a404351d",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Sights",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "a8bf2e17-f38d-5b01-b3a7-57cb5829063b",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "a2c57027-9442-5bc1-a423-57be70440108",
+              "Path": "models/hazarms/sidearms/usp_sights.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8a783790-feb4-522f-b600-399947e93ae4",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Barrel",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "637d4d88-702b-5115-9656-ef243587a243",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "76f29f40-02a4-5201-80e6-94de6539cdaf",
+              "Path": "models/hazarms/sidearms/usp_barrel.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "0ac7851b-0a37-5831-bc3e-0de3895e2759",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Trigger and guard",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "efc5f019-e091-5be1-9c61-6e233e153063",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "24858b8a-d9a8-58d7-a3b3-6e99e1f51915",
+              "Path": "models/hazarms/sidearms/usp_trigger.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "a874c380-39d4-53ff-b25e-4131c0a36007",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Grip",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "1c8d88bf-95ce-5c2e-9fe2-5a7187361708",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "a5c29268-ac28-5bdc-af42-14f58d775e12",
+              "Path": "models/hazarms/sidearms/usp_grip.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "f3dbe9a0-7327-5114-b65d-f59756705c84",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Checkering",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "c6998a3e-070a-5e83-ba77-1028973b821c",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "7bd3b199-8973-5607-b81d-e5593725d670",
+              "Path": "models/hazarms/sidearms/usp_inlay.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "3b66fdaf-4793-5ad4-8de0-ebc9cb34f773",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Magazine",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "e3c9fe5e-d71c-5939-b38c-bf1e2a1cd89f",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "f746ee71-6aac-55f6-b452-b06c8765505f",
+              "Path": "models/hazarms/sidearms/usp_magazine.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

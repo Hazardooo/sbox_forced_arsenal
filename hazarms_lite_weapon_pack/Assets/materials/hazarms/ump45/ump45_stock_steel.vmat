@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/ump45/stock_c.tga"
+ TextureNormal "materials/hazarms/ump45/stock_n.tga"
+ TextureRoughness "materials/hazarms/ump45/stock_r.tga"
+ g_flMetalness "0.82"
+}

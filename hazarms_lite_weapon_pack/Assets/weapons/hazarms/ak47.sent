@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "f91d6bea-b671-4bd5-9c92-c35f23731423",
+    "Path": "weapons/hazarms/ak47.prefab"
+  },
+  "Title": "#hazarms.ak47.title",
+  "Description": "#hazarms.ak47.description",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

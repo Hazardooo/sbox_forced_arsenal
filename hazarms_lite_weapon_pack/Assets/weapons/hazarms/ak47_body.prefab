@@ -1,0 +1,361 @@
+{
+  "RootObject": {
+    "__guid": "9814e36c-d0ef-4210-b643-1a33c24c02ea",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "walnut",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "a3aea8dd-9fb2-45ba-a0d6-92538eda6c51",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "01   Stock • walnut",
+        "Position": "-6,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7c7a44e9-ad46-4f52-8609-61055c546581",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "9cb2cba2-283c-44de-88dc-6ee3fee61fb9",
+              "Path": "models/hazarms/rifles/ak47_stock.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "a8c0746d-8e84-4df9-ba0c-461218e17b51",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "02   Receiver",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "ffc4b82d-8af7-4fc6-a0a6-2e091f3df5e8",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "56efbda0-a836-4b17-bc56-c7bdb70ae3ed",
+              "Path": "models/hazarms/rifles/ak47_receiver.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "f1f98e77-3d5f-4d5a-a85b-b9decb80b50c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "03   Bolt carrier",
+        "Position": "1,0,1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "0c1f864b-a2c6-45d1-aae1-58d6730977c4",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "d888510d-8305-485b-9a53-e7de34ec881a",
+              "Path": "models/hazarms/rifles/ak47_carrier.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8ffb3a4d-4e5c-4bdf-adc0-e2be906fc725",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "04   Rear sight",
+        "Position": "4,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "7366a40d-c00d-4c1e-b99f-6b4dae9fff90",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "f70d6224-326b-4c7d-8229-a80c07aeeb2e",
+              "Path": "models/hazarms/rifles/ak47_sight.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "61083343-dad2-4bd0-b6d9-28c417c05351",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "05   Handguards",
+        "Position": "5,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "f676c892-ee02-4cca-84e7-02eaa91ada11",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "052f3b76-6190-4437-8224-1f1155c1c946",
+              "Path": "models/hazarms/rifles/ak47_furniture.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "4a2a1aa8-e141-4509-a783-12ab9517f5eb",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "06   Barrel",
+        "Position": "10,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "30d6d8ae-4747-430a-b67c-a0536a621615",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "9f3381ba-5747-4fad-9200-3963e6c55bff",
+              "Path": "models/hazarms/rifles/ak47_barrel.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8ab81bf2-fe8f-4542-8964-b73673f92530",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "07   Grip",
+        "Position": "-4,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "d2b2e61c-14a6-40f7-b3bd-7fe87eec77f5",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "825e12db-c48a-4207-b8af-1e5a74628f5b",
+              "Path": "models/hazarms/rifles/ak47_grip.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "1f45f358-daec-4f4c-9d1b-cf74dd16b7e3",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "08   Trigger guard",
+        "Position": "-2,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "55e10f32-03c1-4e8f-8376-9e127872248e",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "fe2c0dd8-58c1-476b-a227-51e3b3425bf1",
+              "Path": "models/hazarms/rifles/ak47_guard.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "3b6fbd76-6669-4a00-9bce-e52eec061bf1",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "09   Magazine",
+        "Position": "1,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "b27f6d87-d573-46d2-9afb-82046cef5584",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "0b4a1524-83b3-40e3-99c4-f18f0e95b035",
+              "Path": "models/hazarms/rifles/ak47_magazine.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
+

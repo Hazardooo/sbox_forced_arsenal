@@ -21,3 +21,18 @@ code/Properties/*
 
 # Exported / standalone games
 Exports/
+
+# Blender backups
+*.blend[0-9]*
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local scratch / publishing
+/proof/
+/.publish-arsenal/
+
+# OS
+Thumbs.db
+.DS_Store

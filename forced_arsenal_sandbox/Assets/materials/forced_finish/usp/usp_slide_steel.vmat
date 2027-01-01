@@ -1,8 +1,0 @@
-Layer0
-{
- shader "standard.vfx"
- TextureColor "materials/forced_finish/usp/slide_c.tga"
- TextureNormal "materials/forced_finish/usp/slide_n.tga"
- TextureRoughness "materials/forced_finish/usp/slide_r.tga"
- g_flMetalness "0.89"
-}

@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "3a591fc7-8676-45f5-85ee-1b6fb91145d7",
+    "Path": "weapons/hazarms/m16a4.prefab"
+  },
+  "Title": "M16A4",
+  "Description": "#hazarms.m16a4.description",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

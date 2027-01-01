@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/ak47/carrier_c.tga"
+ TextureNormal "materials/hazarms/ak47/carrier_n.tga"
+ TextureRoughness "materials/hazarms/ak47/carrier_r.tga"
+ g_flMetalness "0.89"
+}

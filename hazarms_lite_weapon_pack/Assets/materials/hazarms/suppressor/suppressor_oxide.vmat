@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/suppressor/suppressor_c.tga"
+ TextureNormal "materials/hazarms/suppressor/suppressor_n.tga"
+ TextureRoughness "materials/hazarms/suppressor/suppressor_r.tga"
+ g_flMetalness "0.48"
+}

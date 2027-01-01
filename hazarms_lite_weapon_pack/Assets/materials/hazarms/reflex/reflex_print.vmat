@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/reflex/reflex_c.tga"
+ TextureNormal "materials/hazarms/reflex/reflex_n.tga"
+ TextureRoughness "materials/hazarms/reflex/reflex_r.tga"
+ g_flMetalness "0.1"
+}

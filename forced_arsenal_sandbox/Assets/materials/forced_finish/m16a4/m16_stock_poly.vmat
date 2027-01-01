@@ -1,8 +1,0 @@
-Layer0
-{
- shader "standard.vfx"
- TextureColor "materials/forced_finish/m16a4/stock_c.tga"
- TextureNormal "materials/forced_finish/m16a4/stock_n.tga"
- TextureRoughness "materials/forced_finish/m16a4/stock_r.tga"
- g_flMetalness "0.04"
-}

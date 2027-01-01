@@ -1,0 +1,13 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": "weapons/hazarms/suppressor_pickup.prefab",
+  "Title": "#hazarms.suppressor.title",
+  "Description": "#hazarms.suppressor.description",
+  "Category": "Pickup",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

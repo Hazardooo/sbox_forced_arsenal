@@ -1,8 +1,0 @@
-Layer0
-{
- shader "standard.vfx"
- TextureColor "materials/forced_finish/ump45/body_c.tga"
- TextureNormal "materials/forced_finish/ump45/body_n.tga"
- TextureRoughness "materials/forced_finish/ump45/body_r.tga"
- g_flMetalness "0.025"
-}

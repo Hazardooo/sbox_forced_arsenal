@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/m16a4/receiver_c.tga"
+ TextureNormal "materials/hazarms/m16a4/receiver_n.tga"
+ TextureRoughness "materials/hazarms/m16a4/receiver_r.tga"
+ g_flMetalness "0.78"
+}

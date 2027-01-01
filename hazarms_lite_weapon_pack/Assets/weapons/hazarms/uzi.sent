@@ -1,0 +1,16 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": {
+    "Id": "df697e83-925e-5cda-95ad-00ac4446dcfd",
+    "Path": "weapons/hazarms/uzi.prefab"
+  },
+  "Title": "UZI",
+  "Description": "#hazarms.uzi.description",
+  "Category": "Weapon",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

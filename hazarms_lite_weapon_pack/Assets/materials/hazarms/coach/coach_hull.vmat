@@ -1,0 +1,8 @@
+Layer0
+{
+ shader "standard.vfx"
+ TextureColor "materials/hazarms/coach/detail_c.tga"
+ TextureNormal "materials/hazarms/coach/detail_n.tga"
+ TextureRoughness "materials/hazarms/coach/detail_r.tga"
+ g_flMetalness "0.04"
+}

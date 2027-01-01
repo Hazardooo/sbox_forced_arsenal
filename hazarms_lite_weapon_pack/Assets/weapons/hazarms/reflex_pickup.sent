@@ -1,0 +1,13 @@
+{
+  "RequiredMount": null,
+  "IsMountAvailable": true,
+  "PreviewIcon": null,
+  "PreviewModel": null,
+  "Prefab": "weapons/hazarms/reflex_pickup.prefab",
+  "Title": "#hazarms.reflex.title",
+  "Description": "#hazarms.reflex.description",
+  "Category": "Pickup",
+  "Developer": false,
+  "__references": [],
+  "__version": 0
+}

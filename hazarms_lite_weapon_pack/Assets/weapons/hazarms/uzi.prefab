@@ -1,0 +1,420 @@
+{
+  "RootObject": {
+    "__guid": "bdc3a572-26e6-50fa-a1e8-5d3b3a76d74e",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "uzi",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [
+      {
+        "__type": "HazUzi",
+        "__guid": "d24e442c-fe1e-5398-8b7b-97b84baabc61",
+        "__enabled": true,
+        "Flags": 0,
+        "AimFovScale": 0.86,
+        "AimFovTransitionTime": 0.15,
+        "AimOffset": "0,0,0",
+        "AttackDamageTags": "bullet",
+        "AttackSound": {
+          "Id": "4584de64-3df9-4047-9cd2-b23c89a01175",
+          "Path": "sounds/hazarms/uzi.sound"
+        },
+        "AutoReload": false,
+        "Ballistics": {
+          "Damage": 21,
+          "Pellets": 1,
+          "Range": 2900,
+          "Radius": 0.5,
+          "Force": 211,
+          "SpreadBase": "0.33,0.33",
+          "SpreadGrowth": "1.49,1.49",
+          "SpreadRecovery": 0.19
+        },
+        "CanCancelReload": true,
+        "ClipMaxSize": 32,
+        "DeployTime": 0.37,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/uzi_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
+        "DisplayName": "UZI",
+        "DroppedGameObject": {
+          "_type": "gameobject",
+          "go": "a44ebd6a-3615-5812-a61a-5ae8cc42b432"
+        },
+        "DryFireSound": {
+          "Id": "066c6fdf-2cb5-44dc-b97e-630b53d8ed25",
+          "Path": "sounds/dry_fire.sound"
+        },
+        "FirstShellReloadTime": 0,
+        "Handedness": "Both",
+        "HoldBone": "hold_r",
+        "HoldFallback": "",
+        "HoldType": "rifle",
+        "IncrementalReloading": false,
+        "IronSightsFireScale": 0.2,
+        "Npc": {
+          "MinRange": 0,
+          "MaxRange": 950,
+          "BurstMin": 2,
+          "BurstMax": 5,
+          "RestMin": 0.3,
+          "RestMax": 0.6,
+          "SpreadScale": 3,
+          "CanBePickedUp": true
+        },
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "PreferredSlot": 2,
+        "PrimaryAmmoType": {
+          "Id": "c281a85b-14cd-4edf-a8a8-8e269d27b377",
+          "Path": "ammo/rifle.ammo"
+        },
+        "PrimaryAutomatic": true,
+        "PrimaryDelay": 0.08,
+        "PunchDuration": 0.3,
+        "PunchFrequency": 2,
+        "PunchPitch": "0,0",
+        "PunchRoll": "0.5,0.5",
+        "PunchYaw": "0,0",
+        "RagdollBodyShare": 0.3,
+        "RagdollImpactScale": 1,
+        "RecoilPitch": "-0.31,-0.19",
+        "RecoilYaw": "-0.17,0.17",
+        "ReloadCancelWindow": 0,
+        "ReloadStartTime": 0,
+        "ReloadTime": 1.75,
+        "SecondaryAmmoType": null,
+        "SecondaryAutomatic": false,
+        "SecondaryClipSize": -1,
+        "SecondaryDefaultClip": -1,
+        "SecondaryDelay": 0.5,
+        "SecondaryInput": {
+          "Source": "Creator",
+          "Key": null,
+          "Action": null
+        },
+        "ShakeAmplitude": 0,
+        "ShakeDuration": 0.3,
+        "ShakeFrequency": 40,
+        "ShootForce": 100000,
+        "ShootInput": {
+          "Source": "Creator",
+          "Key": null,
+          "Action": null
+        },
+        "SlotOrder": 0,
+        "StartingAmmo": 128,
+        "UsableByNpcs": true,
+        "UsesAmmo": true,
+        "UsesClips": true,
+        "Value": 0,
+        "ViewModelPrefab": {
+          "_type": "gameobject",
+          "prefab": "weapons/hazarms/uzi_hands.prefab"
+        },
+        "WorldModelPrefab": {
+          "_type": "gameobject",
+          "prefab": "weapons/hazarms/uzi_held.prefab"
+        }
+      },
+      {
+        "__type": "Sandbox.BoxCollider",
+        "__guid": "dfa17dad-0445-50c9-9fc1-fb6732c0c399",
+        "__enabled": true,
+        "Flags": 0,
+        "Center": "-4.955,0,-3.36",
+        "ColliderFlags": 0,
+        "Elasticity": null,
+        "Friction": null,
+        "IsTrigger": false,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OnObjectTriggerEnter": null,
+        "OnObjectTriggerExit": null,
+        "OnTriggerEnter": null,
+        "OnTriggerExit": null,
+        "RollingResistance": null,
+        "Scale": "25.59,2.46,12.58",
+        "Static": false,
+        "Surface": null,
+        "SurfaceVelocity": "0,0,0"
+      },
+      {
+        "__type": "Sandbox.Rigidbody",
+        "__guid": "46c9d157-4f1a-5b38-8ca8-b44bef750e4f",
+        "__enabled": true,
+        "Flags": 0,
+        "AngularDamping": 0,
+        "EnableImpactDamage": true,
+        "EnhancedCcd": false,
+        "Gravity": true,
+        "GravityScale": 1,
+        "ImpactDamage": 0,
+        "InertiaScale": 1,
+        "LinearDamping": 0,
+        "Locking": {
+          "X": false,
+          "Y": false,
+          "Z": false,
+          "Pitch": false,
+          "Yaw": false,
+          "Roll": false
+        },
+        "MassCenterOverride": "0,0,0",
+        "MassOverride": 3.5,
+        "MinImpactDamageSpeed": 500,
+        "MotionEnabled": true,
+        "OnComponentDestroy": null,
+        "OnComponentDisabled": null,
+        "OnComponentEnabled": null,
+        "OnComponentFixedUpdate": null,
+        "OnComponentStart": null,
+        "OnComponentUpdate": null,
+        "OverrideMassCenter": false,
+        "RigidbodyFlags": 0,
+        "SleepThreshold": 2,
+        "StartAsleep": false
+      },
+      {
+        "__type": "ArsenalMount",
+        "__enabled": true,
+        "Optic": null,
+        "Suppressor": {
+          "_type": "gameobject",
+          "prefab": "weapons/hazarms/suppressor.prefab"
+        },
+        "Rail": "0,0,0",
+        "SuppressedAttackSound": {
+          "Id": "e0218621-84f0-4cc2-9200-6f9f62e5d567",
+          "Path": "sounds/hazarms/uzi_suppressed.sound"
+        },
+        "IronPart": null,
+        "__guid": "f0592bd3-cc91-51e5-884a-3244b00fff31"
+      }
+    ],
+    "Children": [
+      {
+        "__guid": "a44ebd6a-3615-5812-a61a-5ae8cc42b432",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "Dropped",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.BaseWeaponModel",
+            "__guid": "eb96e89c-7d8c-560b-9383-b118e4f0771d",
+            "__enabled": true,
+            "Flags": 0,
+            "DeploySound": null,
+            "EjectBrass": {
+              "_type": "gameobject",
+              "prefab": "prefabs/effects/default_brasseject.prefab"
+            },
+            "MuzzleEffect": {
+              "_type": "gameobject",
+              "prefab": "prefabs/effects/default_muzzleflash.prefab"
+            },
+            "MuzzleGameObject": {
+              "_type": "gameobject",
+              "go": "57cbcabf-018a-58e7-8b85-69facc0d351a"
+            },
+            "OnComponentDestroy": null,
+            "OnComponentDisabled": null,
+            "OnComponentEnabled": null,
+            "OnComponentFixedUpdate": null,
+            "OnComponentStart": null,
+            "OnComponentUpdate": null,
+            "Renderer": null,
+            "ShellEjectGameObject": {
+              "_type": "gameobject",
+              "go": "79dd060b-0835-50c0-9258-9c09abc4c212"
+            },
+            "TracerEffect": {
+              "_type": "gameobject",
+              "prefab": "prefabs/effects/default_tracer.prefab"
+            }
+          }
+        ],
+        "Children": [
+          {
+            "__guid": "aac46ebc-328a-53af-a4d0-f7cdd9a205ad",
+            "__version": 2,
+            "__Prefab": "weapons/hazarms/uzi_body.prefab",
+            "__PrefabInstancePatch": {
+              "AddedObjects": [
+                {
+                  "Id": {
+                    "Type": "GameObject",
+                    "IdValue": "57cbcabf-018a-58e7-8b85-69facc0d351a"
+                  },
+                  "Parent": {
+                    "Type": "GameObject",
+                    "IdValue": "f5f682bb-4b92-5a76-b5ed-4b5fb3562428"
+                  },
+                  "PreviousElement": {
+                    "Type": "GameObject",
+                    "IdValue": "ca80d949-510e-5b57-a6ec-bdb114550358"
+                  },
+                  "ContainerProperty": "Children",
+                  "IsContainerArray": true,
+                  "Data": {
+                    "__guid": "57cbcabf-018a-58e7-8b85-69facc0d351a",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "Muzzle",
+                    "Position": "7.84,0,0.43",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                },
+                {
+                  "Id": {
+                    "Type": "GameObject",
+                    "IdValue": "79dd060b-0835-50c0-9258-9c09abc4c212"
+                  },
+                  "Parent": {
+                    "Type": "GameObject",
+                    "IdValue": "f5f682bb-4b92-5a76-b5ed-4b5fb3562428"
+                  },
+                  "PreviousElement": {
+                    "Type": "GameObject",
+                    "IdValue": "57cbcabf-018a-58e7-8b85-69facc0d351a"
+                  },
+                  "ContainerProperty": "Children",
+                  "IsContainerArray": true,
+                  "Data": {
+                    "__guid": "79dd060b-0835-50c0-9258-9c09abc4c212",
+                    "__version": 2,
+                    "Flags": 0,
+                    "Name": "Eject",
+                    "Position": "-1.42,-1.1,0.64",
+                    "Rotation": "0,0,0,1",
+                    "Scale": "1,1,1",
+                    "Tags": "",
+                    "Enabled": true,
+                    "NetworkMode": 2,
+                    "NetworkFlags": 0,
+                    "NetworkOrphaned": 0,
+                    "NetworkTransmit": true,
+                    "OwnerTransfer": 1,
+                    "Components": [],
+                    "Children": []
+                  }
+                }
+              ],
+              "RemovedObjects": [],
+              "PropertyOverrides": [
+                {
+                  "Target": {
+                    "Type": "GameObject",
+                    "IdValue": "f5f682bb-4b92-5a76-b5ed-4b5fb3562428"
+                  },
+                  "Property": "Name",
+                  "Value": "UZI visual"
+                }
+              ],
+              "MovedObjects": []
+            },
+            "__PrefabIdToInstanceId": {
+              "f5f682bb-4b92-5a76-b5ed-4b5fb3562428": "aac46ebc-328a-53af-a4d0-f7cdd9a205ad",
+              "4d4eda3f-0450-5499-952f-fbef9a650166": "1d485db6-769b-5f6d-b2d9-5ff6962ed96d",
+              "b740e98f-f154-5cd1-afab-5fa7f0d2af75": "f518094a-6eee-5668-bdc0-ec3e6f2e82e1",
+              "0cc7697f-74c3-5665-9892-728965dc0b59": "e652c958-e45e-5618-a738-f2c3cea4c97b",
+              "e3ab714f-2eed-55e3-9810-3452a4085d66": "a88ef021-225f-5cf6-9905-6fe09c1cc64d",
+              "1f26d025-1c55-593b-bd56-70a147531e17": "4694aa55-15de-5e23-8ddc-87677bc3fc61",
+              "0fd017b4-9a64-5848-833a-a2677056ca08": "c5c89e0a-bbd7-564e-a510-eb6bc8da4f27",
+              "97ea9d10-1e65-5280-a527-a6c724c4416a": "e00e8e7d-1f0a-5df3-bc7e-55398611ae11",
+              "9a2c3e5b-d7c9-51f8-8bfd-2827e570d7af": "b0dc5bec-17fc-555b-9f05-ab66c00b04ce",
+              "ca80d949-510e-5b57-a6ec-bdb114550358": "4bab223d-8a5c-5c04-8417-4e43a359dc80",
+              "13d33069-3316-51b4-bb50-3c5712b09235": "703dd9f6-7d4f-5bdb-90af-cd41bfa8db6b",
+              "44f53b49-5abd-5849-aeb4-8e172d1006a6": "75214dde-83fe-565a-8226-78e9823d77eb",
+              "7d3aa119-bc3e-5bb2-b930-090a925c86e6": "bb6d971f-28c3-5068-899b-81f215be1c82",
+              "3fdae87b-c531-56b4-b21e-39a81f7b4281": "ae259cd7-3310-5fb0-ae0b-366e77fe1724",
+              "95106afa-725a-570c-90ba-ac9f53707d3e": "97e8aa3e-1ae1-59e7-bc66-e67b3485f600",
+              "cdd83c98-827a-532e-be42-e3faa18f6517": "e4cd67fb-3e1a-565e-a0fc-397bf11369df",
+              "c2c13d38-643b-594b-b1dd-cef74d4a80c5": "c5bbb4f6-0373-52b8-9761-3f58cf8ba802",
+              "488de909-b516-50c3-bd1e-f237d05553e5": "41466147-6041-541d-9b20-2e45b87339c0",
+              "c0051b15-dd8a-5935-900d-13a9c7a9cd4b": "89c2136b-74e7-5a4f-9b3e-7db68572a874"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}

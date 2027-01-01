@@ -1,8 +1,0 @@
-Layer0
-{
- shader "standard.vfx"
- TextureColor "materials/forced_finish/ak47/furniture_c.tga"
- TextureNormal "materials/forced_finish/ak47/furniture_n.tga"
- TextureRoughness "materials/forced_finish/ak47/furniture_r.tga"
- g_flMetalness "0.83"
-}

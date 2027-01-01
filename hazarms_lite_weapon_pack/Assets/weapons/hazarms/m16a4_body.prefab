@@ -1,0 +1,361 @@
+{
+  "RootObject": {
+    "__guid": "1fb249e6-231d-44f7-b272-4ba9f46b2ab6",
+    "__version": 2,
+    "Flags": 0,
+    "Name": "a4",
+    "Position": "0,0,0",
+    "Rotation": "0,0,0,1",
+    "Scale": "1,1,1",
+    "Tags": "",
+    "Enabled": true,
+    "NetworkMode": 2,
+    "NetworkFlags": 0,
+    "NetworkOrphaned": 0,
+    "NetworkTransmit": true,
+    "OwnerTransfer": 1,
+    "Components": [],
+    "Children": [
+      {
+        "__guid": "77f591bd-a811-4b61-8c57-051c6d4114b3",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "01   Fixed stock",
+        "Position": "-6,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "bc846213-e40c-4f47-b0b1-8d2576193d78",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "cbe68695-00e6-4add-8014-3031fc1badb4",
+              "Path": "models/hazarms/rifles/m16a4_stock.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "72c420c5-09ec-4ede-9b62-6197334be439",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "02   Forged receiver",
+        "Position": "0,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "d0f022f8-f4db-4e56-9c83-5d87d4318454",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "343c237d-2bdd-47f0-904e-0693f6bb1767",
+              "Path": "models/hazarms/rifles/m16a4_receiver.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "21197d06-19e4-456e-b268-c8b00b86e62b",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "03   Bolt carrier",
+        "Position": "1,0,1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "2eaede52-d14a-4658-9d27-4d70c0d792c1",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "67da5a46-30a6-48fd-bc23-f1784757bbdb",
+              "Path": "models/hazarms/rifles/m16a4_carrier.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "fd63815d-fa2f-4820-959a-c6b4845d7df6",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "04   Carry handle and aperture",
+        "Position": "4,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "934a7818-62c5-474d-94f0-dc859133b0f8",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "7530c8b0-ea5e-44d0-8541-f02da27c87c9",
+              "Path": "models/hazarms/rifles/m16a4_sight.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "4b616e00-4bf1-47fd-91d3-d9a9cbd10d6c",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "05   Ribbed quad rail",
+        "Position": "5,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "71249555-bfa9-40d4-a0e1-73643c7a5288",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "34725269-0bb4-4c79-a584-c7ebee874269",
+              "Path": "models/hazarms/rifles/m16a4_guard.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "e582bc8e-7223-43e3-be7c-d058989933bd",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "06   Barrel and front tower",
+        "Position": "10,0,0",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "31e52229-e978-4a16-9c97-1636c37821b5",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "ddb7d579-a472-4061-a423-b9f60a47f650",
+              "Path": "models/hazarms/rifles/m16a4_barrel.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "5ad91b3d-7510-403e-9cdf-915cf0b8c3b4",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "07   Polymer grip",
+        "Position": "-4,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "599bb14b-f230-4f31-b73a-fbbff1011381",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "7acec8c2-ab24-463a-b324-33f5aae0095a",
+              "Path": "models/hazarms/rifles/m16a4_grip.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "8430f421-780a-4173-bc4c-77af90d64fc3",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "08   Trigger guard",
+        "Position": "-2,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "0baecbfd-a1b9-45dc-8bd5-a91cca6feb87",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "64df582e-0b0f-4779-8d95-c486d1e69f18",
+              "Path": "models/hazarms/rifles/m16a4_furniture.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      },
+      {
+        "__guid": "f9c4c334-7657-420e-915c-baad8fe91232",
+        "__version": 2,
+        "Flags": 0,
+        "Name": "09   Magazine",
+        "Position": "1,0,-1",
+        "Rotation": "0,0,0,1",
+        "Scale": "1,1,1",
+        "Tags": "world",
+        "Enabled": true,
+        "NetworkMode": 2,
+        "NetworkFlags": 0,
+        "NetworkOrphaned": 0,
+        "NetworkTransmit": true,
+        "OwnerTransfer": 1,
+        "Components": [
+          {
+            "__type": "Sandbox.ModelRenderer",
+            "__guid": "956df075-9567-4598-9a48-804aa3dfe481",
+            "__enabled": true,
+            "Flags": 0,
+            "Model": {
+              "Id": "54a0be66-4851-4989-8738-2d2fc8f93293",
+              "Path": "models/hazarms/rifles/m16a4_magazine.vmdl"
+            },
+            "Tint": "1,1,1,1",
+            "RenderType": "On",
+            "RenderOptions": {
+              "GameLayer": true,
+              "OverlayLayer": false,
+              "BloomLayer": false,
+              "AfterUILayer": false
+            }
+          }
+        ],
+        "Children": []
+      }
+    ]
+  },
+  "ResourceVersion": 2,
+  "ShowInMenu": false,
+  "MenuPath": null,
+  "MenuIcon": null,
+  "DontBreakAsTemplate": false,
+  "__references": [],
+  "__version": 2
+}
