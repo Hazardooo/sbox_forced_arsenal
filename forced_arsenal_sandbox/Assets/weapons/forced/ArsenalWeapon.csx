@@ -10,7 +10,9 @@ public class ArsenalWeapon : IronSightsWeapon
     {
         int optics = AttachmentSlot.Has(loose, AttachmentSlot.Optic) ? 1 : 0;
         int suppressors = AttachmentSlot.Has(loose, AttachmentSlot.Suppressor) ? 1 : 0;
-        return "ЗАПАС     /     ПРИЦЕЛ   " + optics + " / 1       ГЛУШИТЕЛЬ   " + suppressors + " / 1";
+        return ArsenalLoc.Phrase("forced_arsenal.hud.reserve")
+            + "     /     " + ArsenalLoc.Phrase("forced_arsenal.hud.optic") + "   " + optics + " / 1       "
+            + ArsenalLoc.Phrase("forced_arsenal.hud.suppressor") + "   " + suppressors + " / 1";
     }
 
     private readonly LocalWeaponShadow shadow = new LocalWeaponShadow();

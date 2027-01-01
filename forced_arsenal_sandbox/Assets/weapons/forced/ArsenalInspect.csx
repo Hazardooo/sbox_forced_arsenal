@@ -72,6 +72,7 @@ public sealed class ArsenalSlots : PanelComponent
     private ArsenalPouch cachedPouch;
     private GameObject cachedViewModel;
     private BaseWeaponModel cachedModel;
+    private string cachedLang;
     private int previous = -1;
 
     public void Choose(int slot)
@@ -101,7 +102,9 @@ public sealed class ArsenalSlots : PanelComponent
         bool installed = AttachmentSlot.Has(Mount.Installed, slot);
         bool carried = AttachmentSlot.Has(loose, slot);
         bool allowed = installed != carried;
-        string action = installed ? (carried ? "ЗАПАС ЗАНЯТ" : "СНЯТЬ") : (carried ? "УСТАНОВИТЬ" : "НЕТ В ЗАПАСЕ");
+        string action = installed
+            ? (carried ? ArsenalLoc.Phrase("forced_arsenal.hud.spare_full") : ArsenalLoc.Phrase("forced_arsenal.hud.remove"))
+            : (carried ? ArsenalLoc.Phrase("forced_arsenal.hud.install") : ArsenalLoc.Phrase("forced_arsenal.hud.no_spare"));
         string color = installed ? "#94d4b8" : (carried ? "#efbe70" : "#92999d");
         label.Text = (installed ? "●  " : "○  ") + title + "    /    " + action;
         label.Style.Set("position:absolute; transform:translateX(-50%); padding:17px 22px; background-color:rgba(13,18,21,.96); border-left:3px solid " + color + "; color:" + color + "; font-size:17px; font-weight:700; pointer-events:" + (allowed ? "all; cursor:pointer;" : "none;"));
@@ -203,9 +206,11 @@ public sealed class ArsenalSlots : PanelComponent
         var gun = cachedGun;
         if (!gun.IsValid()) return;
 
-        if (!Panel.HasChildren || dot == null)
+        string lang = ArsenalLoc.Phrase("forced_arsenal.hud.attachments");
+        if (!Panel.HasChildren || dot == null || cachedLang != lang)
         {
             if (Panel.HasChildren) Panel.DeleteChildren(true);
+            cachedLang = lang;
             previous = -1;
             Panel.Style.Set("position:absolute; width:100%; height:100%; pointer-events:none;");
 
@@ -220,8 +225,8 @@ public sealed class ArsenalSlots : PanelComponent
 
             menu = Panel.AddChild<Sandbox.UI.Panel>();
             menu.Style.Set("position:absolute; width:100%; height:100%; background-color:rgba(10,14,17,.24); pointer-events:all;");
-            Make(gun.DisplayName + "   /   ОСНАЩЕНИЕ", "left:6%; top:8%; font-size:24px; background-color:#10171bea; padding:12px 20px;");
-            Make("C    ОТПУСТИТЬ ДЛЯ ВЫХОДА", "left:6%; bottom:8%; font-size:15px; padding:10px 15px; background-color:#10171bdd;");
+            Make(ArsenalLoc.Resolve(gun.DisplayName) + "   /   " + ArsenalLoc.Phrase("forced_arsenal.hud.attachments"), "left:6%; top:8%; font-size:24px; background-color:#10171bea; padding:12px 20px;");
+            Make(ArsenalLoc.Phrase("forced_arsenal.hud.release_exit"), "left:6%; bottom:8%; font-size:15px; padding:10px 15px; background-color:#10171bdd;");
 
             opticLine = Mount.Supports(AttachmentSlot.Optic) ? MakeMarker("width:1px; background-color:#e1e4df;") : null;
             opticPin = Mount.Supports(AttachmentSlot.Optic) ? MakeMarker("width:5px; height:5px; border-radius:50%; background-color:#e1e4df; transform:translate(-50%, -50%);") : null;
@@ -230,8 +235,10 @@ public sealed class ArsenalSlots : PanelComponent
 
             if (gun.ShowInspectAmmo)
             {
-                var ammo = gun.Clip1 < 0 ? "ВМЕСТИМОСТЬ   " + gun.ClipMaxSize : "ПАТРОНЫ   " + gun.Clip1 + " / " + gun.ClipMaxSize;
-                Make("ОДИНОЧНЫЙ   /   " + ammo,
+                var ammo = gun.Clip1 < 0
+                    ? ArsenalLoc.Phrase("forced_arsenal.hud.capacity") + "   " + gun.ClipMaxSize
+                    : ArsenalLoc.Phrase("forced_arsenal.hud.ammo") + "   " + gun.Clip1 + " / " + gun.ClipMaxSize;
+                Make(ArsenalLoc.Phrase("forced_arsenal.hud.semi") + "   /   " + ammo,
                     (Mount.Supports(AttachmentSlot.Suppressor) ? "left:6%; bottom:15%;" : "left:6%; top:17%;") +
                     " font-size:17px; padding:12px 20px; background-color:#10171bea;");
             }
@@ -256,8 +263,8 @@ public sealed class ArsenalSlots : PanelComponent
             previous = state;
             reserve.Text = gun.FormatInspectReserve(Mount, loose);
             menu.Style.Set(Mount.Inspecting ? "display:flex;" : "display:none;");
-            DrawSlot(optic, AttachmentSlot.Optic, "ПРИЦЕЛ", loose);
-            DrawSlot(muzzle, AttachmentSlot.Suppressor, "ГЛУШИТЕЛЬ", loose);
+            DrawSlot(optic, AttachmentSlot.Optic, ArsenalLoc.Phrase("forced_arsenal.hud.optic"), loose);
+            DrawSlot(muzzle, AttachmentSlot.Suppressor, ArsenalLoc.Phrase("forced_arsenal.hud.suppressor"), loose);
         }
 
         if (Mount.Inspecting) UpdateCallouts(gun);

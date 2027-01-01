@@ -5,7 +5,7 @@
   "PreviewModel": null,
   "Prefab": "weapons/forced/p12.prefab",
   "Title": "P-12",
-  "Description": "Помповый дробовик. R — дозарядка по одному патрону.",
+  "Description": "#forced_arsenal.p12.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

@@ -5,7 +5,7 @@ public sealed class ArsenalCoach : ArsenalShotgun
     public override float KickScale => 1.72f;
     public override bool AnchorSprintShoulders => true;
     public override bool ShowInspectAmmo => true;
-    public override string FormatInspectReserve(ArsenalMount mount, int loose) => "УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА";
+    public override string FormatInspectReserve(ArsenalMount mount, int loose) => ArsenalLoc.Phrase("forced_arsenal.hud.no_attachments");
     public override Vector3 HipPosition => new Vector3(13.2f, -4.55f, -4.05f);
     public override Vector3 SupportWrist => new Vector3(4.35f, 2.04f, -2.32f);
     public override Vector3 AimPosition(float height) => new Vector3(13.0f, 0f, -height);

@@ -8,7 +8,7 @@
     "Path": "weapons/forced/glock17.prefab"
   },
   "Title": "Glock-17",
-  "Description": "Пистолет госслужб. 17 патронов, одиночный огонь. Без модулей.",
+  "Description": "#forced_arsenal.glock17.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

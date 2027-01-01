@@ -8,7 +8,7 @@
     "Path": "weapons/forced/magnum.prefab"
   },
   "Title": "Magnum",
-  "Description": "Револьвер для боссов и шерифов. 6 патронов.",
+  "Description": "#forced_arsenal.magnum.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

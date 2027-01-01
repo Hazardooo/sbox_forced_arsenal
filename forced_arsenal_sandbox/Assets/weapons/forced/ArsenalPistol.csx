@@ -17,8 +17,8 @@ public class ArsenalPistol : ArsenalWeapon
 
     public override string FormatInspectReserve(ArsenalMount mount, int loose)
     {
-        if (!mount.Supports(AttachmentSlot.Suppressor)) return "УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА";
-        return "ГЛУШИТЕЛЬ В ЗАПАСЕ   " + (AttachmentSlot.Has(loose, AttachmentSlot.Suppressor) ? 1 : 0) + " / 1";
+        if (!mount.Supports(AttachmentSlot.Suppressor)) return ArsenalLoc.Phrase("forced_arsenal.hud.no_attachments");
+        return ArsenalLoc.Phrase("forced_arsenal.hud.suppressor_reserve") + "   " + (AttachmentSlot.Has(loose, AttachmentSlot.Suppressor) ? 1 : 0) + " / 1";
     }
 
     // Semi-auto visual recoil, slide timing, and magazine trajectory configuration.

@@ -7,8 +7,8 @@
     "Id": "f91d6bea-b671-4bd5-9c92-c35f23731423",
     "Path": "weapons/forced/ak47.prefab"
   },
-  "Title": "АК-47",
-  "Description": "АК-47 с механическим прицелом. H — сменить режим огня.",
+  "Title": "#forced_arsenal.ak47.title",
+  "Description": "#forced_arsenal.ak47.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

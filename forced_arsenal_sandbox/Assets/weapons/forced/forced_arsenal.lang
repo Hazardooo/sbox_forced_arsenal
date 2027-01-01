@@ -1,0 +1,123 @@
+{
+  "@prefix": "forced_arsenal",
+  "ak47.title": {
+    "en": "AK-47",
+    "ru": "АК-47"
+  },
+  "ak47.description": {
+    "en": "AK-47 with iron sights. Press H to switch fire mode.",
+    "ru": "АК-47 с механическим прицелом. H — сменить режим огня."
+  },
+  "awp.description": {
+    "en": "Bolt-action sniper rifle with built-in scope. RMB — aim, C — attach suppressor.",
+    "ru": "Снайперская винтовка со встроенной оптикой. ПКМ — прицеливание, C — установка глушителя."
+  },
+  "coach.title": {
+    "en": "Sawed-Off",
+    "ru": "Мини-обрез"
+  },
+  "coach.description": {
+    "en": "Old short-barreled double-barrel shotgun. Press R to break open and reload.",
+    "ru": "Старая двустволка с короткими стволами. R — переломить и зарядить."
+  },
+  "glock17.description": {
+    "en": "Service pistol. 17 rounds, semi-auto. No attachments.",
+    "ru": "Пистолет госслужб. 17 патронов, одиночный огонь. Без модулей."
+  },
+  "m16a4.description": {
+    "en": "Press H to switch between full-auto, semi-auto, and 3-round burst.",
+    "ru": "H — автоматический, одиночный, очередь по три."
+  },
+  "magnum.description": {
+    "en": "Revolver for bosses and sheriffs. 6 rounds.",
+    "ru": "Револьвер для боссов и шерифов. 6 патронов."
+  },
+  "p12.description": {
+    "en": "Pump-action shotgun. Press R to load shells one by one.",
+    "ru": "Помповый дробовик. R — дозарядка по одному патрону."
+  },
+  "ump45.description": {
+    "en": "Tactical SMG. H — full-auto or semi-auto. C — suppressor and holographic sight.",
+    "ru": "Пистолет-пулемёт госслужб. H — автоматический или одиночный огонь. C — глушитель и голографический прицел."
+  },
+  "usp.description": {
+    "en": "Tactical pistol for spec-ops and hitmen. 12 rounds. Attach suppressor via the C menu.",
+    "ru": "Пистолет для спецназа и киллеров. 12 патронов. Глушитель устанавливается через меню C."
+  },
+  "uzi.description": {
+    "en": "Compact street SMG. H — full-auto or semi-auto. C — suppressor.",
+    "ru": "Пистолет-пулемёт криминала. H — автоматический или одиночный огонь. C — глушитель."
+  },
+  "reflex.title": {
+    "en": "Holographic Sight",
+    "ru": "Голографический прицел"
+  },
+  "reflex.description": {
+    "en": "Walk over to pick up. Hold C with a compatible weapon.",
+    "ru": "Подойдите, чтобы подобрать. Удерживайте C с совместимым оружием."
+  },
+  "suppressor.title": {
+    "en": "Suppressor",
+    "ru": "Глушитель"
+  },
+  "suppressor.description": {
+    "en": "Walk over to pick up. Hold C with a compatible weapon.",
+    "ru": "Подойдите, чтобы подобрать. Удерживайте C с совместимым оружием."
+  },
+  "hud.attachments": {
+    "en": "ATTACHMENTS",
+    "ru": "ОСНАЩЕНИЕ"
+  },
+  "hud.release_exit": {
+    "en": "C    RELEASE TO EXIT",
+    "ru": "C    ОТПУСТИТЬ ДЛЯ ВЫХОДА"
+  },
+  "hud.optic": {
+    "en": "OPTIC",
+    "ru": "ПРИЦЕЛ"
+  },
+  "hud.suppressor": {
+    "en": "SUPPRESSOR",
+    "ru": "ГЛУШИТЕЛЬ"
+  },
+  "hud.install": {
+    "en": "ATTACH",
+    "ru": "УСТАНОВИТЬ"
+  },
+  "hud.remove": {
+    "en": "DETACH",
+    "ru": "СНЯТЬ"
+  },
+  "hud.no_spare": {
+    "en": "NOT IN RESERVE",
+    "ru": "НЕТ В ЗАПАСЕ"
+  },
+  "hud.spare_full": {
+    "en": "RESERVE FULL",
+    "ru": "ЗАПАС ЗАНЯТ"
+  },
+  "hud.semi": {
+    "en": "SEMI-AUTO",
+    "ru": "ОДИНОЧНЫЙ"
+  },
+  "hud.ammo": {
+    "en": "AMMO",
+    "ru": "ПАТРОНЫ"
+  },
+  "hud.capacity": {
+    "en": "CAPACITY",
+    "ru": "ВМЕСТИМОСТЬ"
+  },
+  "hud.reserve": {
+    "en": "RESERVE",
+    "ru": "ЗАПАС"
+  },
+  "hud.suppressor_reserve": {
+    "en": "SUPPRESSOR IN RESERVE",
+    "ru": "ГЛУШИТЕЛЬ В ЗАПАСЕ"
+  },
+  "hud.no_attachments": {
+    "en": "NO ATTACHMENTS AVAILABLE",
+    "ru": "УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА"
+  }
+}

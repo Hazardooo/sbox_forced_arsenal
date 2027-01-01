@@ -8,7 +8,7 @@
     "Path": "weapons/forced/uzi.prefab"
   },
   "Title": "UZI",
-  "Description": "Пистолет-пулемёт криминала. H — автоматический или одиночный огонь. C — глушитель.",
+  "Description": "#forced_arsenal.uzi.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

@@ -8,7 +8,7 @@
     "Path": "weapons/forced/ump45.prefab"
   },
   "Title": "UMP-45",
-  "Description": "Пистолет-пулемёт госслужб. H — автоматический или одиночный огонь. C — глушитель и голографический прицел.",
+  "Description": "#forced_arsenal.ump45.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

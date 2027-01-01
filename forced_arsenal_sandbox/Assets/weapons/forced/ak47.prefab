@@ -79,7 +79,7 @@
             "FormatOverride": "RGBA8888"
           }
         },
-        "DisplayName": "АК-47",
+        "DisplayName": "#forced_arsenal.ak47.title",
         "DroppedGameObject": {
           "_type": "gameobject",
           "go": "c45f77ba-8a1f-4b4a-9853-e7d803b91874"

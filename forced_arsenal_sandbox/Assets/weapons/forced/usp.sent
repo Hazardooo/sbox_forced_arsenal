@@ -8,7 +8,7 @@
     "Path": "weapons/forced/usp.prefab"
   },
   "Title": "USP",
-  "Description": "Пистолет для спецназа и киллеров. 12 патронов. Глушитель устанавливается через меню C.",
+  "Description": "#forced_arsenal.usp.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],

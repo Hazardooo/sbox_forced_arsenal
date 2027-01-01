@@ -9,6 +9,24 @@ public static class AttachmentSlot
     public static bool Has(int mask, int slot) => (mask & slot) != 0;
 }
 
+public static class ArsenalLoc
+{
+    private static readonly Sandbox.UI.Label resolver = new Sandbox.UI.Label();
+
+    public static string Phrase(string key)
+    {
+        resolver.Text = "#" + key;
+        return resolver.Text;
+    }
+
+    public static string Resolve(string text)
+    {
+        if (string.IsNullOrEmpty(text) || text[0] != '#') return text;
+        resolver.Text = text;
+        return resolver.Text;
+    }
+}
+
 public static class ArsenalCurves
 {
     public static float Ease(float t, float a, float b)

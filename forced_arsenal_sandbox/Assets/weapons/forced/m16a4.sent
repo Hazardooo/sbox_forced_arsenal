@@ -8,7 +8,7 @@
     "Path": "weapons/forced/m16a4.prefab"
   },
   "Title": "M16A4",
-  "Description": "H — автоматический, одиночный, очередь по три.",
+  "Description": "#forced_arsenal.m16a4.description",
   "Category": "Weapon",
   "Developer": false,
   "__references": [],
