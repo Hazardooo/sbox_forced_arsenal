@@ -23,6 +23,7 @@ public class ArsenalWeapon : IronSightsWeapon
     private TimeSince drawClock, reloadClock;
     private bool emptyReload;
     private float inspection, phase, sprint, walk;
+    private float sprintAnchor;
 
     public virtual bool InspectActive => mount.IsValid() && mount.Inspecting;
     public override bool WantsHideHud => InspectActive;
@@ -46,6 +47,7 @@ public class ArsenalWeapon : IronSightsWeapon
 
     // Arm IK configuration. Modern weapons use 2-bone elbow IK matching stock s&box arms.
     public virtual bool UseElbowIk => false;
+    public virtual bool AnchorSprintShoulders => false;
     public virtual ArmIkConfig LeftArmIk => ArmIkConfig.StockLeft;
     public virtual ArmIkConfig RightArmIk => ArmIkConfig.StockRight;
     public virtual Vector3 LegacyLeftShoulder => new Vector3(-2f, 13f, -16f);
@@ -182,9 +184,11 @@ public class ArsenalWeapon : IronSightsWeapon
         // Keep both wrists in receiver space for the whole inspection transition.
         bool inspecting = InspectActive;
         inspection = Math.Clamp(inspection + dt * (inspecting ? 4.8f : -6f), 0f, 1f);
+        sprintAnchor = AnchorSprintShoulders ? down : 0f;
         if (inspection > 0f)
         {
             float blend = Ease(inspection, 0f, 1f);
+            sprintAnchor *= 1f - blend;
             pos = Mix(pos, InspectPosition(), blend);
             rot = Rotation.Slerp(rot, InspectRotation(), blend);
         }
@@ -212,7 +216,7 @@ public class ArsenalWeapon : IronSightsWeapon
         if (UseElbowIk)
         {
             ArsenalRig.PoseForearmIk(arms, gunRoot, left, wrist, palm,
-                left ? LeftArmIk : RightArmIk, HipPosition, Turn(HipPitch, HipYaw, 0f), AimBlend);
+                left ? LeftArmIk : RightArmIk, HipPosition, Turn(HipPitch, HipYaw, 0f), AimBlend, sprintAnchor);
             return;
         }
         ArsenalRig.PoseForearmStraight(arms, gunRoot, left, wrist, palm, release,

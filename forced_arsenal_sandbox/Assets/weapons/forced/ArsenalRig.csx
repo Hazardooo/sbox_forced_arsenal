@@ -44,16 +44,16 @@ public static class ArsenalRig
         ArmIkConfig config,
         Vector3 hipPosition,
         Rotation hipRotation,
-        float aimBlend)
+        float aimBlend,
+        float sprintAnchor)
     {
         string suffix = left ? "_L" : "_R";
         float scale = gun.LocalScale.x;
         var camShoulder = gun.LocalRotation.Inverse * (config.Shoulder - gun.LocalPosition) / scale;
         var adsShoulder = hipRotation.Inverse * (config.Shoulder - hipPosition) / scale;
-        // Track the weapon frame not only in ADS, but also during large rotations (inspect, sprint, reload, wall-ready)
-        // so wrists never kink sideways when the gun turns across the screen.
+        // Keep the shoulder and elbow pole in camera space when sprint would swing the arm through the camera.
         float rotDeg = hipRotation.Distance(gun.LocalRotation);
-        float track = Math.Max(aimBlend, ArsenalCurves.Ease(rotDeg, 4f, 20f));
+        float track = Math.Max(aimBlend, ArsenalCurves.Ease(rotDeg, 4f, 20f) * (1f - sprintAnchor));
         var shoulder = ArsenalCurves.Mix(camShoulder, adsShoulder, track);
 
         var camPole = (gun.LocalRotation.Inverse * config.ElbowPole).Normal;
@@ -95,7 +95,7 @@ public static class ArsenalRig
         for (int i = 0; i < 3; i++)
         {
             var pos = ArsenalCurves.Mix(elbow, wrist, i / 3f);
-            float frac = i == 0 ? .20f : i == 1 ? .65f : 1f;
+            float frac = i == 0 ? .05f : i == 1 ? .45f : .85f;
             var rot = Rotation.Slerp(lowerRot, wristTwist, frac);
             Bone(arms, "arm_lower" + suffix + "_twist" + i, pos, rot);
             Bone(arms, "arm_lower" + suffix + "_twistctrl" + i, pos, rot);

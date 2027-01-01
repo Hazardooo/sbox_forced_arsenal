@@ -42,7 +42,43 @@
         "CanCancelReload": true,
         "ClipMaxSize": 25,
         "DeployTime": 0.37,
-        "DisplayIcon": null,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/ump45_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
         "DisplayName": "UMP-45",
         "DroppedGameObject": {
           "_type": "gameobject",
@@ -133,7 +169,7 @@
         "__guid": "a1a64ad5-b0bd-598c-8911-fcb7dd3cc67d",
         "__enabled": true,
         "Flags": 0,
-        "Center": "-3.3,0,-3.04",
+        "Center": "-3.015,0,-2.962",
         "ColliderFlags": 0,
         "Elasticity": null,
         "Friction": null,
@@ -149,7 +185,7 @@
         "OnTriggerEnter": null,
         "OnTriggerExit": null,
         "RollingResistance": null,
-        "Scale": "27.8,2.4,12.8",
+        "Scale": "27.17,2.5,12.83",
         "Static": false,
         "Surface": null,
         "SurfaceVelocity": "0,0,0"

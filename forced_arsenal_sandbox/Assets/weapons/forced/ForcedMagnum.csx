@@ -47,13 +47,15 @@ public sealed class ForcedMagnum : ArsenalPistol
         base.GripFinger(finger, x - inset, z, length);
     }
 
-    private GameObject cylinder, cartridges;
+    private GameObject cylinder, cartridges, hammer, trigger;
     private Vector3 center;
 
     public override void BindAction(GameObject gun)
     {
         cylinder = gun.Children.First(c => c.Name == "Cylinder");
         cartridges = gun.Children.First(c => c.Name == "Cartridges");
+        hammer = gun.Children.First(c => c.Name == "Latch and hammer");
+        trigger = gun.Children.First(c => c.Name == "Trigger");
         center = cylinder.LocalPosition;
     }
 
@@ -74,6 +76,35 @@ public sealed class ForcedMagnum : ArsenalPistol
         cartridges.LocalRotation = cylinder.LocalRotation;
         cartridges.LocalPosition = cylinder.LocalPosition + new Vector3(-2.10f * eject, .28f * ejectDrop, -.95f * ejectDrop - 6f * load);
         cartridges.Enabled = load < .98f;
+
+        // Hammer slams forward inside the recessed frame channel on fire, then visibly cocks back when loaded.
+        float cocked = 0f;
+        if (IsReloading)
+        {
+            cocked = Ease(t, .84f, .96f);
+        }
+        else if (Clip1 > 0)
+        {
+            float drop = Impulse(TimeSinceShoot / .028f);
+            float recock = Settle((TimeSinceShoot - .19f) / .19f);
+            float bounce = Pulse(TimeSinceShoot, .028f, .045f, .045f, .078f);
+            cocked = Math.Clamp(1f - drop + recock + .08f * bounce, 0f, 1.05f);
+        }
+        else
+        {
+            cocked = (1f - Impulse(TimeSinceShoot / .028f)) + .08f * Pulse(TimeSinceShoot, .028f, .045f, .045f, .078f);
+        }
+        var hammerPivot = new Vector3(-4.751f, 0f, -.210f);
+        var hammerRot = Turn(-32f * cocked, 0f, 0f);
+        hammer.LocalPosition = hammerPivot - hammerRot * hammerPivot;
+        hammer.LocalRotation = hammerRot;
+
+        // Trigger pulls cleanly back around its upper pin during firing.
+        float trigPull = Impulse(TimeSinceShoot / .026f) * (1f - Ease(TimeSinceShoot, .045f, .145f));
+        var triggerPivot = new Vector3(-2.72f, 0f, -1.15f);
+        var triggerRot = Turn(22f * trigPull, 0f, 0f);
+        trigger.LocalPosition = triggerPivot - triggerRot * triggerPivot;
+        trigger.LocalRotation = triggerRot;
 
         // Visual recoil pivots at the right wrist, independent of gameplay recoil.
         float shot = Impulse((TimeSinceShoot - .021f) / .031f) * (1f - Settle((TimeSinceShoot - .052f) / .20f));

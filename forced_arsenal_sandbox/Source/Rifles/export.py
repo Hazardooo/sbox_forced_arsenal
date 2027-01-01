@@ -14,7 +14,9 @@ out.mkdir(exist_ok=True, parents=True)
 
 RIFLE_PIVOTS = [(-6, 0, 0), (0, 0, 0), (1, 0, 1), (4, 0, 0), (5, 0, 0), (10, 0, 0), (-4, 0, -1), (-2, 0, -1), (1, 0, -1)]
 WEAPONS = {name: {"pivots": RIFLE_PIVOTS} for name in ("ak47", "m16a4")}
+WEAPONS["ump45"] = {"pivots": [*RIFLE_PIVOTS[:3], (0, 0, 0), *RIFLE_PIVOTS[4:]]}
 WEAPONS["awp"] = {"pivots": [*RIFLE_PIVOTS[:2], (-3, 0, .66), (0, 0, 3.55), *RIFLE_PIVOTS[4:]]}
+WEAPONS["uzi"] = {"pivots": [(0, 0, 0)] * 2 + [(1, 0, 1)] + [(0, 0, 0)] * 5 + [(-4.44, 0, -2.99)]}
 
 selected = list(WEAPONS.keys())
 if "--" in sys.argv and len(sys.argv) > sys.argv.index("--") + 2:

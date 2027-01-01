@@ -74,7 +74,7 @@
                 "__version": 2,
                 "Flags": 0,
                 "Name": "Muzzle",
-                "Position": "23.5,0,0.864",
+                "Position": "21,0,0.66",
                 "Rotation": "0,0,0,1",
                 "Scale": "1,1,1",
                 "Tags": "",
@@ -108,7 +108,7 @@
                 "__version": 2,
                 "Flags": 0,
                 "Name": "Eject",
-                "Position": "-1,-0.800000012,0.550000012",
+                "Position": "0.39,-0.78,0.62",
                 "Rotation": "0,0,0,1",
                 "Scale": "1,1,1",
                 "Tags": "",
@@ -148,14 +148,6 @@
               },
               "Property": "Rotation",
               "Value": "0,0.01745,0,0.99985"
-            },
-            {
-              "Target": {
-                "Type": "GameObject",
-                "IdValue": "ca35eb9d-e1a0-49f3-8161-099f8e96b6b2"
-              },
-              "Property": "Scale",
-              "Value": "0.779999971,1,1"
             }
           ],
           "MovedObjects": []

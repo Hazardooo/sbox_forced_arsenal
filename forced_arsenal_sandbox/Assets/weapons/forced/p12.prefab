@@ -42,7 +42,43 @@
         "CanCancelReload": true,
         "ClipMaxSize": 6,
         "DeployTime": 0.38,
-        "DisplayIcon": null,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/p12_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
         "DisplayName": "P-12",
         "DroppedGameObject": {
           "_type": "gameobject",
@@ -134,7 +170,7 @@
         "__guid": "e6d3b7f4-0a71-4015-a5c0-e54c3d5028f1",
         "__enabled": true,
         "Flags": 0,
-        "Center": "2,0,-1",
+        "Center": "1.25,0,-1.27",
         "ColliderFlags": 0,
         "Elasticity": null,
         "Friction": null,
@@ -150,7 +186,7 @@
         "OnTriggerEnter": null,
         "OnTriggerExit": null,
         "RollingResistance": null,
-        "Scale": "42.6,2.4,8",
+        "Scale": "39.5,2,7.32",
         "Static": false,
         "Surface": null,
         "SurfaceVelocity": "0,0,0"
@@ -194,14 +230,8 @@
       {
         "__type": "ArsenalMount",
         "__enabled": true,
-        "Optic": {
-          "_type": "gameobject",
-          "prefab": "weapons/forced/reflex.prefab"
-        },
-        "Suppressor": {
-          "_type": "gameobject",
-          "prefab": "weapons/forced/suppressor.prefab"
-        },
+        "Optic": null,
+        "Suppressor": null,
         "Rail": "-0.5,0,1.52",
         "IronPart": "04   Aperture",
         "__guid": "d3a86386-2f66-4f41-ab17-628d89a90ae2"
@@ -283,7 +313,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Muzzle",
-                    "Position": "23.5,0,0.864",
+                    "Position": "21,0,0.66",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",
@@ -317,7 +347,7 @@
                     "__version": 2,
                     "Flags": 0,
                     "Name": "Eject",
-                    "Position": "-1,-0.800000012,0.550000012",
+                    "Position": "0.39,-0.78,0.62",
                     "Rotation": "0,0,0,1",
                     "Scale": "1,1,1",
                     "Tags": "",

@@ -42,7 +42,43 @@
         "CanCancelReload": true,
         "ClipMaxSize": 32,
         "DeployTime": 0.37,
-        "DisplayIcon": null,
+        "DisplayIcon": {
+          "$compiler": "texture",
+          "$source": "imagefile",
+          "data": {
+            "FilePath": "ui/weapons/uzi_icon.png",
+            "MaxSize": 4096,
+            "ConvertHeightToNormals": false,
+            "NormalScale": 1,
+            "Rotate": 0,
+            "FlipVertical": false,
+            "FlipHorizontal": false,
+            "Cropping": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "Padding": {
+              "Left": 0,
+              "Top": 0,
+              "Right": 0,
+              "Bottom": 0
+            },
+            "InvertColor": false,
+            "Tint": "1,1,1,1",
+            "Blur": 0,
+            "Sharpen": 0,
+            "Brightness": 1,
+            "Contrast": 1,
+            "Saturation": 1,
+            "Hue": 0,
+            "Colorize": false,
+            "TargetColor": "1,1,1,1",
+            "CacheToDisk": true,
+            "FormatOverride": "RGBA8888"
+          }
+        },
         "DisplayName": "UZI",
         "DroppedGameObject": {
           "_type": "gameobject",
@@ -133,7 +169,7 @@
         "__guid": "dfa17dad-0445-50c9-9fc1-fb6732c0c399",
         "__enabled": true,
         "Flags": 0,
-        "Center": "-4.61,0,-3",
+        "Center": "-4.955,0,-3.36",
         "ColliderFlags": 0,
         "Elasticity": null,
         "Friction": null,
@@ -149,7 +185,7 @@
         "OnTriggerEnter": null,
         "OnTriggerExit": null,
         "RollingResistance": null,
-        "Scale": "24.91,2.27,13.04",
+        "Scale": "25.59,2.46,12.58",
         "Static": false,
         "Surface": null,
         "SurfaceVelocity": "0,0,0"
