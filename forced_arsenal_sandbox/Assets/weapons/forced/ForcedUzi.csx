@@ -4,7 +4,6 @@ public sealed class ForcedUzi : ArsenalRifle
     public override float SightHeight => 2.501f;
     public override float KickScale => .52f;
     public override bool ManualRack => false;
-    public override bool UseElbowIk => true;
     public override bool AnchorSprintShoulders => true;
     public override Vector3 ShoulderPivot => new Vector3(-17.75f, 0f, -1.6f);
     // The short forearm sits directly above the trigger guard.

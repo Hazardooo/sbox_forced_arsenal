@@ -10,9 +10,8 @@ public class ArsenalRifle : ArsenalWeapon
     public virtual Rotation SupportPalm => Turn(0f, -49f, 5f);
     public virtual Vector3 MagazineWrist => new Vector3(-1.54f, 1.84f, -5.01f);
     public virtual Vector3 ShoulderPivot => Vector3.Zero;
-    public virtual float BoltPulse(float kick)
+    public virtual float BoltPulse()
     {
-        if (ShoulderPivot.x == 0f) return kick;
         float t = TimeSinceShoot;
         return Impulse(t / .019f) * (1f - Ease(t, .024f, .083f));
     }
@@ -20,7 +19,6 @@ public class ArsenalRifle : ArsenalWeapon
     public override float RecoilPulse()
     {
         float t = TimeSinceShoot;
-        if (ShoulderPivot.x == 0f) return base.RecoilPulse();
         float decay = Math.Max(0f, t - .036f);
         return KickScale * Ease(t, .012f, .036f) * MathF.Exp(-29f * decay) * MathF.Cos(31f * decay);
     }
@@ -41,17 +39,14 @@ public class ArsenalRifle : ArsenalWeapon
 
     public override void PoseAction(GameObject gun, float t, float loose, float outMag, float hand, float rack, float reach, float kick)
     {
-        float cycle = BoltPulse(kick);
-        if (ShoulderPivot.x != 0f)
-        {
-            // Compensate for the pitch already applied by Animate about the receiver.
-            var shoulder = ShoulderPivot;
-            var pitch = Turn(kick * (3f - 2f * AimBlend), 0f, 0f);
-            float seat = Pulse(t, .637f, .655f, .655f, .69f);
-            float settle = Pulse(t, .66f, .69f, .69f, .74f);
-            var tap = new Vector3(-.08f * cycle, 0f, .14f * seat - .08f * settle);
-            gun.LocalPosition += gun.LocalRotation * (pitch * shoulder - shoulder + tap);
-        }
+        float cycle = BoltPulse();
+        // Compensate for the pitch already applied by Animate about the receiver.
+        var shoulder = ShoulderPivot;
+        var pitch = Turn(kick * (3f - 2f * AimBlend), 0f, 0f);
+        float seat = Pulse(t, .637f, .655f, .655f, .69f);
+        float settle = Pulse(t, .66f, .69f, .69f, .74f);
+        var tap = new Vector3(-.08f * cycle, 0f, .14f * seat - .08f * settle);
+        gun.LocalPosition += gun.LocalRotation * (pitch * shoulder - shoulder + tap);
 
         var placement = MagazinePose(t, loose, outMag);
         var mag = placement.Position;

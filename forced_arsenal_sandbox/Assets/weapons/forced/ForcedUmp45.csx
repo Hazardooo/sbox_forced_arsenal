@@ -4,7 +4,6 @@ public sealed class ForcedUmp45 : ArsenalRifle
     public override float SightHeight => 2.68f;
     public override float KickScale => .61f;
     public override bool ManualRack => false;
-    public override bool UseElbowIk => true;
     public override bool AnchorSprintShoulders => true;
     public override Vector3 ShoulderPivot => new Vector3(-16.6f, 0f, -1.35f);
     public override Vector3 HipPosition => new Vector3(14.36f, -4.65f, -4.2f);

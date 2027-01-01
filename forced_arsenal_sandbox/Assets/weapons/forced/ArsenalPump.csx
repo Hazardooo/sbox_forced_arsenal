@@ -3,7 +3,6 @@ public sealed class ArsenalPump : ArsenalShotgun
 {
     public override float SightHeight => 2.055f;
     public override float KickScale => 1.48f;
-    public override bool UseElbowIk => true;
     public override bool ShowInspectAmmo => true;
     public override string FormatInspectReserve(ArsenalMount mount, int loose) => "УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА";
     public override Vector3 HipPosition => new Vector3(13.1f, -4.65f, -4.2f);

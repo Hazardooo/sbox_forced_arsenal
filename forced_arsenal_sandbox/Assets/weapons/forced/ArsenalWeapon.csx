@@ -4,7 +4,6 @@ public class ArsenalWeapon : IronSightsWeapon
     [Sync] public int FireMode { get; set; }
     public virtual int ModeCount => 2;
     public virtual bool ChangingModeAllowed => true;
-    public virtual bool DirectInspectKey => true;
     public virtual bool ShowInspectAmmo => false;
 
     public virtual string FormatInspectReserve(ArsenalMount mount, int loose)
@@ -45,13 +44,10 @@ public class ArsenalWeapon : IronSightsWeapon
     public virtual Vector3 SprintOffset => new Vector3(1f, 1f, -1.7f);
     public virtual Angles SprintAngles => new Angles(24f, 28f, 19f);
 
-    // Arm IK configuration. Modern weapons use 2-bone elbow IK matching stock s&box arms.
-    public virtual bool UseElbowIk => false;
+    // 2-bone elbow IK configuration matching stock s&box arms.
     public virtual bool AnchorSprintShoulders => false;
     public virtual ArmIkConfig LeftArmIk => ArmIkConfig.StockLeft;
     public virtual ArmIkConfig RightArmIk => ArmIkConfig.StockRight;
-    public virtual Vector3 LegacyLeftShoulder => new Vector3(-2f, 13f, -16f);
-    public virtual Vector3 LegacyRightShoulder => new Vector3(-2f, -9f, -13f);
 
     public virtual Vector3 LeftThumbDirection(int i) =>
         i == 0 ? new Vector3(1.51f, -.71f, .72f) : i == 1 ? new Vector3(1.16f, -.36f, .68f) : new Vector3(.87f, -.13f, .46f);
@@ -211,21 +207,15 @@ public class ArsenalWeapon : IronSightsWeapon
     public void Finger(string root, string middle, string tip, Vector3 p, Rotation a, Rotation b, Rotation c, float first, float second) =>
         ArsenalRig.PoseFingerChain(arms, root, middle, tip, p, a, b, c, first, second);
 
-    public void Forearm(bool left, Vector3 wrist, Rotation palm, float release)
+    public void Forearm(bool left, Vector3 wrist, Rotation palm)
     {
-        if (UseElbowIk)
-        {
-            ArsenalRig.PoseForearmIk(arms, gunRoot, left, wrist, palm,
-                left ? LeftArmIk : RightArmIk, HipPosition, Turn(HipPitch, HipYaw, 0f), AimBlend, sprintAnchor);
-            return;
-        }
-        ArsenalRig.PoseForearmStraight(arms, gunRoot, left, wrist, palm, release,
-            left ? LegacyLeftShoulder : LegacyRightShoulder);
+        ArsenalRig.PoseForearmIk(arms, gunRoot, left, wrist, palm,
+            left ? LeftArmIk : RightArmIk, HipPosition, Turn(HipPitch, HipYaw, 0f), AimBlend, sprintAnchor);
     }
 
     public void Arm(bool left, Vector3 wrist, Rotation palm, float open, float release)
     {
-        Forearm(left, wrist, palm, release);
+        Forearm(left, wrist, palm);
         float contact = 1f - Ease(release, 0f, .36f);
         ArsenalRig.PoseThumb(arms, left, wrist, palm, contact, release, LeftThumbDirection);
         ArsenalRig.PoseFingers(arms, left, wrist, palm, open, release, LeftFingerDirection);

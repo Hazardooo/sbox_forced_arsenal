@@ -3,7 +3,6 @@ public sealed class ArsenalCoach : ArsenalShotgun
 {
     public override float SightHeight => 1.183f;
     public override float KickScale => 1.72f;
-    public override bool UseElbowIk => true;
     public override bool AnchorSprintShoulders => true;
     public override bool ShowInspectAmmo => true;
     public override string FormatInspectReserve(ArsenalMount mount, int loose) => "УСТАНОВКА МОДУЛЕЙ НЕДОСТУПНА";
@@ -57,8 +56,8 @@ public sealed class ArsenalCoach : ArsenalShotgun
     public override bool CanReload() => TimeSinceShoot > .31f && base.CanReload();
     public override bool CanPrimaryAttack() => opening < .02f && base.CanPrimaryAttack();
 
-    // Eject spent shells crisply on crack-open; keep loading shells tucked neatly beneath the screen edge!
-    public void ShowShell(GameObject obj, int side, bool full, bool incoming, Vector3 feed, Rotation hinge, Vector3 seat)
+    // Eject spent shells crisply on crack-open; loading happens tucked beneath the screen edge.
+    public void ShowShell(GameObject obj, int side, bool full, Rotation hinge, Vector3 seat)
     {
         var offset = Vector3.Zero;
         var turn = hinge;
@@ -76,11 +75,6 @@ public sealed class ArsenalCoach : ArsenalShotgun
                     side * 3.1f * arc,
                     2.6f * arc - 7.6f * arc * arc);
                 turn = hinge * Turn(115f * arc, side * 72f * arc, side * 34f * arc);
-            }
-            else if (incoming)
-            {
-                visible = true;
-                offset = feed;
             }
         }
         obj.Enabled = visible;
@@ -145,9 +139,7 @@ public sealed class ArsenalCoach : ArsenalShotgun
             ? Ease(clock, .34f, .62f)
             : Ease(opening, .35f, .95f);
 
-        float push = Ease(u, .35f, .72f);
         float seatThump = inserting ? Pulse(u, .64f, .72f, .74f, .90f) : 0f;
-        var feed = new Vector3(-3.2f * (1f - push), 0f, -1.6f * (1f - push));
 
         float crackFlick = IsReloading ? Pulse(clock, .10f, .21f, .23f, .40f) : 0f;
         float latchSettle = !IsReloading && latchClock < .30f
@@ -175,8 +167,8 @@ public sealed class ArsenalCoach : ArsenalShotgun
         lever.LocalPosition = new Vector3(-2.31f, 0f, .852f);
         lever.LocalRotation = Turn(0f, -34f * leverAmt, 0f);
 
-        ShowShell(leftShell, 1, Clip1 >= 2, false, feed, hinge, seat);
-        ShowShell(rightShell, -1, Clip1 >= 1, false, feed, hinge, seat);
+        ShowShell(leftShell, 1, Clip1 >= 2, hinge, seat);
+        ShowShell(rightShell, -1, Clip1 >= 1, hinge, seat);
 
         // Left hand stays naturally on the forend during crack-open & slam-shut, and dips cleanly off-screen below
         // during the hidden under-screen shell loading phase (ZERO awkward fingers or wrists on screen!).
@@ -201,7 +193,7 @@ public sealed class ArsenalCoach : ArsenalShotgun
     {
         var wrist = new Vector3(-9.12f, -1.22f, -1.28f);
         var palm = Turn(20f, -6f, 88f);
-        Forearm(false, wrist, palm, 0f);
+        Forearm(false, wrist, palm);
 
         // Right thumb arches cleanly over the walnut grip neck right behind the tang safety.
         var thumbStart = wrist + palm * new Vector3(.78f, 1.04f, -.77f);

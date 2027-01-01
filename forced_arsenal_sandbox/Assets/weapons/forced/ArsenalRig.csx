@@ -103,34 +103,6 @@ public static class ArsenalRig
         Bone(arms, "hand" + suffix, wrist, palm);
     }
 
-    // Legacy straight-arm solver retained for older weapons calibrated to fixed shoulder offsets.
-    public static void PoseForearmStraight(
-        SkinnedModelRenderer arms,
-        GameObject gun,
-        bool left,
-        Vector3 wrist,
-        Rotation palm,
-        float release,
-        Vector3 shoulderCam)
-    {
-        string suffix = left ? "_L" : "_R";
-        var shoulder = gun.LocalRotation.Inverse * (shoulderCam - gun.LocalPosition);
-        var axis = (wrist - shoulder / gun.LocalScale.x).Normal;
-        if (left) axis = ArsenalCurves.Mix(axis, palm.Forward, .46f * ArsenalCurves.Ease(release, 0f, 1f)).Normal;
-        var elbow = wrist - axis * 10.4f;
-        var twist = Rotation.LookAt(axis, palm.Up);
-
-        Bone(arms, "arm_upper" + suffix, elbow - axis * 11f, twist);
-        Bone(arms, "arm_lower" + suffix, elbow, twist);
-        for (int i = 0; i < 3; i++)
-        {
-            var pos = ArsenalCurves.Mix(elbow, wrist, i / 3f);
-            Bone(arms, "arm_lower" + suffix + "_twist" + i, pos, twist);
-            Bone(arms, "arm_lower" + suffix + "_twistctrl" + i, pos, twist);
-        }
-        Bone(arms, "hand" + suffix, wrist, palm);
-    }
-
     public static void PoseThumb(
         SkinnedModelRenderer arms,
         bool left,

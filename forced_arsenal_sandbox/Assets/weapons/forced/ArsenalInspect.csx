@@ -41,8 +41,7 @@ public sealed class ArsenalInspect : GameObjectSystem
         }
 
         if (!currentWeapon.IsValid()) return;
-        bool inspectKey = currentWeapon.DirectInspectKey && Input.Keyboard.Down("c");
-        bool held = (Input.Down("inspectmenu") || inspectKey) && !Input.Down("spawnmenu");
+        bool held = (Input.Down("inspectmenu") || Input.Keyboard.Down("c")) && !Input.Down("spawnmenu");
         if (held) Input.Clear("inspectmenu");
         current.Inspecting = held && !currentWeapon.IsReloading;
         Block();

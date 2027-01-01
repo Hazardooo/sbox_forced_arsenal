@@ -49,15 +49,11 @@ public sealed class ArsenalMount : Component
         var muzzle = model.MuzzleGameObject;
         var gun = muzzle.Parent;
 
-        // On the break-action shotgun the fittings follow the barrel hinge.
-        var barrels = gun.Children.FirstOrDefault(x => x.Name.Contains("Twin barrels"));
-        var parent = barrels.IsValid() ? barrels : gun;
-        var pivot = barrels.IsValid() ? barrels.LocalPosition : Vector3.Zero;
-        var old = parent.Children.FirstOrDefault(x => x.Name == "Arsenal fittings");
+        var old = gun.Children.FirstOrDefault(x => x.Name == "Arsenal fittings");
         var socket = muzzle.LocalPosition;
         if (old.IsValid())
         {
-            socket = old.LocalPosition + pivot;
+            socket = old.LocalPosition;
             old.Destroy();
         }
         muzzle.LocalPosition = socket;
@@ -68,26 +64,20 @@ public sealed class ArsenalMount : Component
 
         var group = new GameObject(true, "Arsenal fittings");
         group.Flags |= GameObjectFlags.NotNetworked | GameObjectFlags.NotSaved;
-        group.Parent = parent;
-        group.LocalPosition = socket - pivot;
+        group.Parent = gun;
+        group.LocalPosition = socket;
         group.LocalRotation = Rotation.Identity;
         group.LocalScale = Vector3.One;
 
         if (HasOptic) Attach(group, Optic, Rail - socket, local);
         if (HasSuppressor)
         {
-            if (barrels.IsValid())
-            {
-                var offset = new Vector3(0f, .635f, 0f);
-                Attach(group, Suppressor, offset, local, .76f);
-                Attach(group, Suppressor, -offset, local, .76f);
-            }
-            else Attach(group, Suppressor, Vector3.Zero, local);
+            Attach(group, Suppressor, Vector3.Zero, local);
             muzzle.LocalPosition = socket + Vector3.Forward * 5.94f;
         }
     }
 
-    public void Attach(GameObject group, GameObject prefab, Vector3 position, bool local, float width = 1f)
+    public void Attach(GameObject group, GameObject prefab, Vector3 position, bool local)
     {
         if (!prefab.IsValid()) return;
         var part = prefab.Clone();
@@ -95,7 +85,7 @@ public sealed class ArsenalMount : Component
         part.Parent = group;
         part.LocalPosition = position;
         part.LocalRotation = Rotation.Identity;
-        part.LocalScale = new Vector3(1f, width, width);
+        part.LocalScale = Vector3.One;
         if (!local) return;
 
         foreach (var r in part.GetComponentsInChildren<Renderer>(true))

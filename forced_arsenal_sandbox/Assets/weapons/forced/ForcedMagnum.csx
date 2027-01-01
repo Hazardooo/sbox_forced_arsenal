@@ -5,16 +5,10 @@ public sealed class ForcedMagnum : ArsenalPistol
     public override float HipPitch => -1.55f;
     public override float HipYaw => 1.2f;
     public override float SightHeight => 1.78f;
-    public override float KickScale => 0f;
-
-    public override bool UseElbowIk => true;
-    public override ArmIkConfig LeftArmIk => ArsenalPistol.PistolSupportArm;
-    public override ArmIkConfig RightArmIk => ArsenalPistol.PistolTriggerArm;
 
     public override Vector3 PistolWrist => new Vector3(-8.95f, -1.22f, -3.86f);
     public override Vector3 SupportWrist => new Vector3(-8.92f, 1.08f, -5.28f);
     public override Rotation SupportPalm => Turn(-9f, -6f, 50f);
-    public override bool LowerBelowFrame => false;
     // Keep reload tucked low toward the lower-right edge so mechanical cues read cleanly without exposing bare forearms.
     public override Vector3 ReloadOffset => new Vector3(-.35f, -1.65f, -2.95f);
     public override Angles ReloadAngles => new Angles(12f, 10f, 24f);
@@ -26,7 +20,7 @@ public sealed class ForcedMagnum : ArsenalPistol
     private float triggerRelease;
     public override float TriggerRelease => triggerRelease;
 
-    public override void PoseFiringThumb(Vector3 wrist, bool revolver)
+    public override void PoseFiringThumb(Vector3 wrist)
     {
         // Rest the firing thumb cleanly on top of the support thumb with zero interpenetration.
         Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.62f, .96f, 1.28f),
@@ -152,7 +146,7 @@ public sealed class ForcedMagnum : ArsenalPistol
             palm = Rotation.Slerp(SupportPalm, workPalm, supportOff);
         }
 
-        Forearm(true, wrist, palm, supportOff);
+        Forearm(true, wrist, palm);
         PoseThumbsForwardSupport(wrist, palm, supportOff);
         FiringHand(true);
     }

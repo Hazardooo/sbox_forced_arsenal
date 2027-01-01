@@ -7,7 +7,9 @@ public class ArsenalPistol : ArsenalWeapon
     public override float HipPitch => -1.65f;
     public override float HipYaw => 1.4f;
     public override float SightHeight => 1.683f;
-    public override float KickScale => UseWristRecoil ? 0f : .91f;
+    public override float KickScale => 0f;
+    public override ArmIkConfig LeftArmIk => PistolSupportArm;
+    public override ArmIkConfig RightArmIk => PistolTriggerArm;
     public override Vector3 SupportWrist => new Vector3(-8.57f, -.21f, -5.52f);
     // Low-ready sprint dip: keeps the slide readable at bottom-right while tucking wrists below the screen edge.
     public override Vector3 SprintOffset => new Vector3(.2f, -.25f, -2.65f);
@@ -20,7 +22,6 @@ public class ArsenalPistol : ArsenalWeapon
     }
 
     // Semi-auto visual recoil, slide timing, and magazine trajectory configuration.
-    public virtual bool UseWristRecoil => false;
     public virtual float SlideBackTime => .026f;
     public virtual float SlideCloseStart => .038f;
     public virtual float SlideCloseDuration => .077f;
@@ -35,8 +36,7 @@ public class ArsenalPistol : ArsenalWeapon
     public virtual Vector3 MagazineWrist => new Vector3(-6.77f, 1.94f, -6.52f);
     public virtual Vector3 PistolWrist => new Vector3(-8.58f, -1.39f, -3.37f);
     public virtual Rotation SupportPalm => Turn(-7f, 18f, 40f);
-    public virtual bool LowerBelowFrame => true;
-    public virtual float TriggerRelease => 0f;
+    public virtual float TriggerRelease => triggerRelease;
 
     // Shared 2-bone IK defaults calibrated for compact 0.75-0.77 viewmodel-scale pistols.
     public static readonly ArmIkConfig PistolSupportArm = new ArmIkConfig(
@@ -46,6 +46,7 @@ public class ArsenalPistol : ArsenalWeapon
 
     private GameObject slide, sights, magazine;
     private Transform previous;
+    private float triggerRelease;
     private bool pending;
     private bool locked;
 
@@ -64,85 +65,44 @@ public class ArsenalPistol : ArsenalWeapon
         base.OnReloadStarted();
     }
 
-    public virtual Transform MagazinePose(float t, float loose, float outMag)
+    public virtual Transform MagazinePose(float t)
     {
-        if (UseWristRecoil)
-        {
-            float pull = Impulse((t - .184f) / .115f);
-            float feed = .94f * Ease(t, .521f, .623f) + .06f * Settle((t - .64f) / .038f);
-            float freeSpring = Pulse(t, .297f, .385f, .435f, .518f);
-            var springShift = MagPullShift * (pull - feed) + new Vector3(1.7f, 3.8f, -8f) * freeSpring;
-            var springRot = Turn(14f * freeSpring, -25f * freeSpring, -12f * freeSpring);
-            return new Transform(springShift + MagPivot - springRot * MagPivot, springRot);
-        }
-
-        float free = Pulse(t, .29f, .39f, .42f, .53f);
-        var shift = MagPullShift * loose + new Vector3(1.7f, 3.8f, -8f) * free;
-        var rotation = Turn(14f * free, -25f * free, -12f * free);
-        return new Transform(shift + MagPivot - rotation * MagPivot, rotation);
+        float pull = Impulse((t - .184f) / .115f);
+        float feed = .94f * Ease(t, .521f, .623f) + .06f * Settle((t - .64f) / .038f);
+        float freeSpring = Pulse(t, .297f, .385f, .435f, .518f);
+        var springShift = MagPullShift * (pull - feed) + new Vector3(1.7f, 3.8f, -8f) * freeSpring;
+        var springRot = Turn(14f * freeSpring, -25f * freeSpring, -12f * freeSpring);
+        return new Transform(springShift + MagPivot - springRot * MagPivot, springRot);
     }
 
     public virtual float SlideTravel(float t, bool empty)
     {
-        if (UseWristRecoil)
-        {
-            if (empty && IsReloading) return 1f - Settle((t - .725f) / .085f);
-            float back = Impulse(TimeSinceShoot / SlideBackTime);
-            return Clip1 <= 0 ? back : back * (1f - Settle((TimeSinceShoot - SlideCloseStart) / SlideCloseDuration));
-        }
-
-        float travel = Ease(TimeSinceShoot, 0f, .033f);
-        if (empty && t > 0f) travel = 1f - Ease(t, .71f, .79f);
-        else if (Clip1 > 0) travel *= 1f - Ease(TimeSinceShoot, .037f, .107f);
-        return travel;
-    }
-
-    public void LowerForReload(GameObject gun, float t)
-    {
-        if (t <= 0f || t >= 1f) return;
-
-        // Hide the exchange below the frame, overriding the shared rifle reload pose.
-        float lower = Pulse(t, 0f, .165f, .765f, .966f);
-        float settle = Pulse(t, .92f, .965f, .965f, 1f);
-        gun.LocalPosition = Mix(gun.LocalPosition, new Vector3(11f, -5f, -12f), lower)
-            + new Vector3(0f, 0f, .17f * settle);
-        gun.LocalRotation = Rotation.Slerp(gun.LocalRotation, Turn(24f, 7f, 18f), lower) * Turn(-.8f * settle, 0f, 0f);
+        if (empty && IsReloading) return 1f - Settle((t - .725f) / .085f);
+        float back = Impulse(TimeSinceShoot / SlideBackTime);
+        return Clip1 <= 0 ? back : back * (1f - Settle((TimeSinceShoot - SlideCloseStart) / SlideCloseDuration));
     }
 
     public override void PoseAction(GameObject gun, float t, float loose, float outMag, float hand, float rack, float reach, float kick)
     {
-        if (UseWristRecoil)
-        {
-            float shot = Impulse((TimeSinceShoot - .018f) / .023f) * (1f - Settle((TimeSinceShoot - .041f) / .116f));
-            float close = Clip1 > 0 ? Pulse(TimeSinceShoot, SlideImpactStart, SlideImpactPeak, SlideImpactPeak, SlideImpactEnd) : 0f;
-            float tap = Pulse(t, .638f, .652f, .652f, .695f);
-            float release = Pulse(t, .18f, .19f, .19f, .235f);
-            var pivot = PistolWrist * gun.LocalScale.x;
-            var before = gun.LocalRotation;
-            float pitchKick = RecoilPitchHip + (RecoilPitchAim - RecoilPitchHip) * AimBlend;
-            var after = before * Turn(-pitchKick * shot + .47f * close - .7f * tap + .32f * release, 0f, .32f * shot);
-            gun.LocalPosition += before * pivot - after * pivot + before * new Vector3(-RecoilKickback * shot + .06f * close, 0f, .1f * tap - .045f * release);
-            gun.LocalRotation = after;
-            if (LowerBelowFrame)
-                hand = Math.Clamp(Settle((t - .025f) / .154f) - Settle((t - .665f) / .145f), 0f, 1f);
-        }
+        float shot = Impulse((TimeSinceShoot - .018f) / .023f) * (1f - Settle((TimeSinceShoot - .041f) / .116f));
+        float close = Clip1 > 0 ? Pulse(TimeSinceShoot, SlideImpactStart, SlideImpactPeak, SlideImpactPeak, SlideImpactEnd) : 0f;
+        float tap = Pulse(t, .638f, .652f, .652f, .695f);
+        float release = Pulse(t, .18f, .19f, .19f, .235f);
+        var pivot = PistolWrist * gun.LocalScale.x;
+        var before = gun.LocalRotation;
+        float pitchKick = RecoilPitchHip + (RecoilPitchAim - RecoilPitchHip) * AimBlend;
+        var after = before * Turn(-pitchKick * shot + .47f * close - .7f * tap + .32f * release, 0f, .32f * shot);
+        gun.LocalPosition += before * pivot - after * pivot + before * new Vector3(-RecoilKickback * shot + .06f * close, 0f, .1f * tap - .045f * release);
+        gun.LocalRotation = after;
 
-        if (LowerBelowFrame)
-        {
-            LowerForReload(gun, t);
-            hand *= Pulse(t, .115f, .18f, .70f, .77f);
-        }
-        else
-        {
-            // Hold the floorplate until the final spring-assisted seating motion finishes.
-            hand = Pulse(t, .035f, .177f, .68f, .83f);
-        }
+        // Hold the floorplate until the final spring-assisted seating motion finishes.
+        hand = Pulse(t, .035f, .177f, .68f, .83f);
 
         float travel = SlideTravel(t, locked);
         slide.LocalPosition = new Vector3(-1.52f * travel, 0f, 0f);
         sights.LocalPosition = slide.LocalPosition;
 
-        var pose = MagazinePose(t, loose, outMag);
+        var pose = MagazinePose(t);
         var shown = IsReloading && pending ? previous : pose;
         magazine.LocalPosition = shown.Position;
         magazine.LocalRotation = shown.Rotation;
@@ -157,45 +117,10 @@ public class ArsenalPistol : ArsenalWeapon
 
     public void PoseGrip(Vector3 wrist, Rotation palm, float hand)
     {
-        Forearm(true, wrist, palm, hand);
-        PoseSupportFingers(wrist, palm, hand);
+        triggerRelease = Ease(hand, 0f, .7f);
+        Forearm(true, wrist, palm);
+        PoseThumbsForwardSupport(wrist, palm, hand);
         FiringHand(false);
-    }
-
-    public virtual void PoseSupportFingers(Vector3 wrist, Rotation palm, float hand)
-    {
-        float release = Ease(hand, 0f, .68f);
-        float spread = 4f * hand * (1f - hand);
-        var delta = palm * SupportPalm.Inverse;
-        SupportFinger("thumb", wrist, delta, release, spread, new Vector3(.49f, .59f, 1.31f),
-            Turn(-38f, 30f, 102f), Turn(-23f, 10f, 112f), Turn(-7f, -17f, 120f), 1.87f, 1.43f);
-        SupportFinger("index", wrist, delta, release, spread, new Vector3(3.21f, 1.83f, 1.29f),
-            Turn(-25f, -20f, 69f), Turn(-33f, -68f, 94f), Turn(-29f, -95f, 108f), 1.71f, 1.15f);
-        SupportFinger("middle", wrist, delta, release, spread, new Vector3(3.51f, 1.34f, .43f),
-            Turn(-34f, -30f, 61f), Turn(-42f, -93f, 102f), Turn(-24f, -138f, 128f), 2.13f, 1.3f);
-        SupportFinger("ring", wrist, delta, release, spread, new Vector3(3.56f, .39f, .03f),
-            Turn(-35f, -32f, 48f), Turn(-48f, -118f, 112f), Turn(-23f, -160f, 138f), 1.85f, 1.19f);
-        SupportFinger("pinky", wrist, delta, release, spread, new Vector3(3.34f, -.68f, -.07f),
-            Turn(-53f, -53f, 58f), Turn(-53f, -130f, 122f), Turn(-22f, -168f, 147f), 1.49f, .88f);
-    }
-
-    public void SupportFinger(string finger, Vector3 wrist, Rotation delta, float release, float spread,
-        Vector3 offset, Rotation a, Rotation b, Rotation c, float first, float second)
-    {
-        if (finger == "thumb")
-        {
-            a = Rotation.Slerp(a, Turn(-28f, -26f, 107f), release);
-            b = Rotation.Slerp(b, Turn(-13f, -49f, 112f), release);
-            c = Rotation.Slerp(c, Turn(0f, -67f, 116f), release);
-        }
-        else
-        {
-            a = Rotation.Slerp(a, Turn(-9f, -12f + 20f * spread, 60f), release);
-            b = Rotation.Slerp(b, Turn(-4f, -76f + 53f * spread, 83f), release);
-            c = Rotation.Slerp(c, Turn(3f, -135f + 87f * spread, 100f), release);
-        }
-        Finger(finger + "_0_L", finger + "_1_L", finger + "_2_L", wrist + delta * offset,
-            delta * a, delta * b, delta * c, first, second);
     }
 
     public virtual void PoseSupportThumb(Vector3 wrist, Rotation delta, float hand, float spread)
@@ -239,15 +164,8 @@ public class ArsenalPistol : ArsenalWeapon
             delta * fan * fan * Rotation.Slerp(c, tip, wrap), first, second);
     }
 
-    public virtual void PoseFiringThumb(Vector3 wrist, bool revolver)
+    public virtual void PoseFiringThumb(Vector3 wrist)
     {
-        if (revolver)
-        {
-            // Arch the firing thumb cleanly over the support thumb behind the cylinder latch.
-            Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.62f, .96f, 1.24f),
-                Turn(-26f, 34f, -26f), Turn(-8f, 22f, -20f), Turn(8f, 10f, -18f), 1.87f, 1.43f);
-            return;
-        }
         // Arch the firing thumb cleanly over and onto the support thumb ("thumb-over-thumb").
         Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.58f, .92f, 1.16f),
             Turn(-26f, 34f, -28f), Turn(-8f, 22f, -22f), Turn(10f, 12f, -20f), 1.87f, 1.43f);
@@ -256,8 +174,8 @@ public class ArsenalPistol : ArsenalWeapon
     public void FiringHand(bool revolver)
     {
         var wrist = PistolWrist;
-        Forearm(false, wrist, revolver ? Turn(-15f, -5f, 81f) : Turn(-14f, -4f, 84f), 0f);
-        PoseFiringThumb(wrist, revolver);
+        Forearm(false, wrist, revolver ? Turn(-15f, -5f, 81f) : Turn(-14f, -4f, 84f));
+        PoseFiringThumb(wrist);
         float straight = TriggerRelease;
         // Clear the guard laterally before the index finger rises along the frame.
         float lift = Ease(straight, .5f, 1f);

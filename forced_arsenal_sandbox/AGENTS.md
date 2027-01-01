@@ -35,9 +35,9 @@
 | `ArsenalCore.csx` | `AttachmentSlot`, `ArsenalCurves`, `ArmIkConfig` | Константы слотов (`Optic = 1`, `Suppressor = 2`), единая библиотека кривых (`Ease`, `Pulse`, `Impulse`, `Settle`, `Mix`, `Turn`), пресеты 2-костной IK (`ArmIkConfig.StockLeft`, `StockRight`, снятые со штатной M4A1). |
 | `ArsenalShadow.csx` | `LocalWeaponShadow` | Локальная тень от первого лица (`ShadowsOnly`). Автоматически собирает и `MeshComponent`, и `ModelRenderer` без проверок конкретных типов. |
 | `ArsenalRig.csx` | `ArsenalRig` | Процедурная 2-костная аналитическая IK локтей (с плавным смещением плеч по `AimBlend`), распределение скрутки `twist0/1/2` (`20% / 65% / 100%`), контакт пальцев, перевод рендереров ViewModel в `OverlayLayer`. |
-| `ArsenalWeapon.csx` | `ArsenalWeapon : IronSightsWeapon` | Единый базовый класс **всего** оружия пака: переключение режимов (`H`), осмотр (`DirectInspectKey`, `ShowInspectAmmo`, `FormatInspectReserve`), кеширование `BaseWeaponModel`, локомоция ViewModel, привязка `LocalWeaponShadow` и `ArsenalRig`. |
+| `ArsenalWeapon.csx` | `ArsenalWeapon : IronSightsWeapon` | Единый базовый класс **всего** оружия пака: переключение режимов (`H`), осмотр (`ShowInspectAmmo`, `FormatInspectReserve`), кеширование `BaseWeaponModel`, локомоция ViewModel, привязка `LocalWeaponShadow` и `ArsenalRig`. |
 | `ArsenalRifle.csx` | `ArsenalRifle : ArsenalWeapon` | База для магазинных винтовок, ПП и снайперок: `Magazine`, `Bolt carrier`, 1-тиковая синхронизация скининга, двуручный хват, досылание затвора. |
-| `ArsenalPistol.csx` | `ArsenalPistol : ArsenalWeapon` | База для пистолетов и револьверов: общий `LowerForReload`, `PoseGrip`, `FiringHand`, `GripFinger` и параметризованный wrist-recoil (`UseWristRecoil`, `SlideBackTime`, `RecoilPitchHip/Aim`, `MagPullShift`, `MagPivot`). |
+| `ArsenalPistol.csx` | `ArsenalPistol : ArsenalWeapon` | База для пистолетов и револьверов: общий `PoseGrip`, `PoseThumbsForwardSupport`, `FiringHand`, `GripFinger` и параметризованный wrist-recoil (`SlideBackTime`, `RecoilPitchHip/Aim`, `MagPullShift`, `MagPivot`). |
 | `ArsenalShotgun.csx` | `ArsenalShotgun : ArsenalWeapon` | База для дробовиков с отсечкой одиночного нажатия (`ArsenalPump`, `ArsenalCoach`). |
 | `ArsenalMount.csx` | `ArsenalMount` | Установка/снятие модулей (прицел, глушитель) на ViewModel, WorldModel и Dropped. Автоматически переводит локальные модули в `OverlayLayer`. |
 | `ArsenalPouch.csx` | `ArsenalPouch`, `ArsenalPickup` | Карман запасных модулей игрока (по 1 на слот) и подбор с земли. |
@@ -111,7 +111,7 @@ Get-ChildItem -LiteralPath $out -Filter 'ak47_*.fbx' | Select-Object Name, Lengt
 
 ## 4. Руки, 2-костная IK и кинематика (эталон АК-47)
 
-- **Никаких прямых «рук-палок»:** для всех новых и переделываемых винтовок/ПП/дробовиков включай **`public override bool UseElbowIk => true;`**.
+- **Никаких прямых «рук-палок»:** всё оружие пака использует 2-костную аналитическую IK локтей (`ArsenalRig.PoseForearmIk`) по умолчанию.
   - Базовые параметры плеч и полюсов сгиба (`ArmIkConfig.StockLeft` / `StockRight`) сняты со штатной M4A1 (`L1 = 10.95"`, `L2 = 10.36"`, скрутка `twist0/1/2 = 20% / 65% / 100%`).
   - `ForearmIk` автоматически переводит плечи с камеры на фрейм оружия по `AimBlend` — это исключает неестественный боковой залом запястья при входе в ADS.
 - **Масштаб руки и посадка (Viewmodel):**

@@ -8,7 +8,6 @@ public sealed class ForcedM16A4 : ArsenalRifle
     public override Vector3 HipPosition => new Vector3(13.1f, -4.65f, -4.2f);
     public override Vector3 SupportWrist => new Vector3(4.75f, 2.08f, -2.02f);
     public override Rotation SupportPalm => Turn(-4.7f, -47f, 6.5f);
-    public override bool UseElbowIk => true;
     public override Vector3 ReloadOffset => new Vector3(1.1f, -1.15f, -0.55f);
     public override Angles ReloadAngles => new Angles(4f, 7f, 14f);
     public override Vector3 AimPosition(float height) => new Vector3(13.2f, 0f, -height);
@@ -28,7 +27,7 @@ public sealed class ForcedM16A4 : ArsenalRifle
     public override void PoseFiringHand(float rack, float reach)
     {
         var wrist = new Vector3(-7.65f, -1.32f, -3.18f);
-        Forearm(false, wrist, Turn(-10f, -2f, 81f), 0f);
+        Forearm(false, wrist, Turn(-10f, -2f, 81f));
         Finger("thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + new Vector3(.64f, .96f, .99f),
             Turn(-24f, 39f, -31f), Turn(-8f, 13f, -28f), Turn(13f, -2f, -32f), 1.87f, 1.43f);
         Finger("index_0_R", "index_1_R", "index_2_R", wrist + new Vector3(3.49f, -.05f, 1.82f),

@@ -9,7 +9,6 @@ public sealed class ForcedAwp : ArsenalRifle
     public override Vector3 HipPosition => new Vector3(13.1f, -4.65f, -4.2f);
     public override Vector3 SupportWrist => new Vector3(4.65f, 2.38f, -2.47f);
     public override Rotation SupportPalm => Turn(-4.7f, -44f, 6.5f);
-    public override bool UseElbowIk => true;
     public override Vector3 ReloadOffset => new Vector3(1.1f, -1.15f, -0.55f);
     public override Angles ReloadAngles => new Angles(4f, 7f, 14f);
     public override Vector3 AimPosition(float height) => new Vector3(13.2f, 0f, -height);
