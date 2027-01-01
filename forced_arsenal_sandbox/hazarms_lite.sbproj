@@ -1,9 +1,9 @@
 {
-  "Title": "Forced Arsenal Sandbox",
+  "Title": "HazArms Lite Weapon Pack",
   "Type": "addon",
   "Org": "local",
   "OrgTitle": null,
-  "Ident": "forced_arsenal_sandbox",
+  "Ident": "hazarms_lite",
   "Schema": 1,
   "IncludeSourceFiles": false,
   "Resources": "weapons/forced/*.sent\nweapons/forced/*.csx",

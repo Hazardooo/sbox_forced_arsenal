@@ -1,6 +1,6 @@
-# Forced Arsenal для Sandbox
+# HazArms Lite Weapon Pack
 
-Откройте `forced_arsenal_sandbox.sbproj` в s&box Studio. Аддон использует `facepunch.sandbox`. Запустите `testing_scene` и откройте **Q → Оружие → Все**.
+Откройте `hazarms_lite.sbproj` в s&box Studio. Аддон использует `facepunch.sandbox` и рассчитан на DarkRP и Sandbox-сервера без перегруза. Запустите `testing_scene` и откройте **Q → Оружие → Все**.
 
 | Оружие | Режимы в порядке переключения | Урон | Магазин | Перезарядка | Вес модели (сетка / FBX / `.vmdl_c`) |
 | --- | --- | --- | --- | --- | --- |
