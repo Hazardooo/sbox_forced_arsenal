@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "f5ae2a24-7e77-45f1-b077-c541e28ec194",
-          "Path": "weapons/m4a1/sounds/m4a1_shoot.sound"
+          "Id": "10288b6d-1243-4ac2-afd2-e47d881438a0",
+          "Path": "sounds/forced/ak47.sound"
         },
         "AutoReload": false,
         "Ballistics": {

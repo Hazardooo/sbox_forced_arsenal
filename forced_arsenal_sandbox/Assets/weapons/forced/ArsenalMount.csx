@@ -3,6 +3,7 @@ public sealed class ArsenalMount : Component
 {
     [Property] public GameObject Optic { get; set; }
     [Property] public GameObject Suppressor { get; set; }
+    [Property] public SoundEvent SuppressedAttackSound { get; set; }
     [Property] public Vector3 Rail { get; set; }
     [Property] public string IronPart { get; set; }
     [Sync(SyncFlags.FromHost)] public int Installed { get; set; }
@@ -12,7 +13,7 @@ public sealed class ArsenalMount : Component
     public bool HasSuppressor => AttachmentSlot.Has(Installed, AttachmentSlot.Suppressor);
 
     private ArsenalWeapon weapon;
-    private SoundEvent loud, quiet;
+    private SoundEvent normalAttackSound;
     private GameObject view, held, dropped;
     private int shown = -1;
 
@@ -102,21 +103,14 @@ public sealed class ArsenalMount : Component
         if (!weapon.IsValid()) weapon = GetComponent<ArsenalWeapon>();
         if (!weapon.IsValid()) return;
 
-        if (loud == null && weapon.AttackSound != null)
+        if (SuppressedAttackSound != null && weapon.AttackSound != null)
         {
-            loud = weapon.AttackSound;
-            quiet = new SoundEvent
-            {
-                Sounds = loud.Sounds,
-                Volume = .19f,
-                Pitch = .86f,
-                Distance = 650,
-                DistanceAttenuation = true
-            };
+            if (normalAttackSound == null) normalAttackSound = weapon.AttackSound;
+            var shot = HasSuppressor ? SuppressedAttackSound : normalAttackSound;
+            if (weapon.AttackSound != shot) weapon.AttackSound = shot;
         }
 
         bool changed = shown != Installed;
-        if (loud != null && changed) weapon.AttackSound = HasSuppressor ? quiet : loud;
         if (!Scene.Camera.IsValid()) return;
 
         if (changed || view != weapon.ViewModel) { view = weapon.ViewModel; Fit(view, true); }

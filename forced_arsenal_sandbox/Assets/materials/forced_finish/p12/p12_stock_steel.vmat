@@ -1,8 +1,8 @@
 Layer0
 {
  shader "standard.vfx"
- TextureColor "materials/forced_finish/p12/stock_c.tga"
- TextureNormal "materials/forced_finish/p12/stock_n.tga"
- TextureRoughness "materials/forced_finish/p12/stock_r.tga"
+ TextureColor "materials/forced_finish/p12/oiled_walnut_c.tga"
+ TextureNormal "materials/forced_finish/p12/oiled_walnut_n.tga"
+ TextureRoughness "materials/forced_finish/p12/oiled_walnut_r.tga"
  g_flMetalness "0.82"
 }

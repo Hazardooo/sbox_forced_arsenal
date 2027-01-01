@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "dd47064c-fd1b-4f82-bd67-c82b1aedadc8",
-          "Path": "weapons/mp5/sounds/mp5_shoot.sound"
+          "Id": "4584de64-3df9-4047-9cd2-b23c89a01175",
+          "Path": "sounds/forced/uzi.sound"
         },
         "AutoReload": false,
         "Ballistics": {
@@ -235,6 +235,10 @@
           "prefab": "weapons/forced/suppressor.prefab"
         },
         "Rail": "0,0,0",
+        "SuppressedAttackSound": {
+          "Id": "e0218621-84f0-4cc2-9200-6f9f62e5d567",
+          "Path": "sounds/forced/uzi_suppressed.sound"
+        },
         "IronPart": null,
         "__guid": "f0592bd3-cc91-51e5-884a-3244b00fff31"
       }

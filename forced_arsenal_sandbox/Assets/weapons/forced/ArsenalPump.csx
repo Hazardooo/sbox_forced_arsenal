@@ -89,6 +89,128 @@ public sealed class ArsenalPump : ArsenalShotgun
         var wrist=Mix(rest,palmAnchor+new Vector3(-3.71f,1.56f,-1.23f),tilt);
         wrist+=new Vector3(0,1.78f,-1.4f)*(4*tilt*(1-tilt));
         Arm(true,wrist,Rotation.Slerp(Turn(-4.7f,-32f,6.5f),Turn(-4,-24,8),tilt),.34f*tilt,0);
-        Arm(false,new Vector3(-9.04f,-1.62f,-3.10f),Turn(-3,-3,92),0,0);
+        PoseStockHand(false);
+    }
+
+    private SkinnedModelRenderer stockBody;
+    private GameObject heldRoot, heldGun, upperBone, elbowBone, handBone, socketBone;
+    private readonly List<GameObject> posedBones = new List<GameObject>();
+    private Transform stockWrist;
+
+    private GameObject BindBone(string name)
+    {
+        var bone = stockBody.GetBoneObject(name);
+        if (!bone.IsValid()) return null;
+        bone.Flags |= GameObjectFlags.ProceduralBone;
+        posedBones.Add(bone);
+        return bone;
+    }
+
+    private void PoseBone(string name, Transform local)
+    {
+        var bone = BindBone(name);
+        if (bone.IsValid()) bone.LocalTransform = local;
+    }
+
+    protected override void UpdateBodyAnimations(SkinnedModelRenderer body)
+    {
+        base.UpdateBodyAnimations(body);
+        if (heldRoot != WorldModel || stockBody != body)
+        {
+            ReleaseStockHand();
+            heldRoot = WorldModel;
+            var model = heldRoot.IsValid() ? heldRoot.GetComponent<BaseWeaponModel>() : null;
+            heldGun = model.IsValid() && model.MuzzleGameObject.IsValid() ? model.MuzzleGameObject.Parent : null;
+            if (!heldGun.IsValid()) return;
+            stockBody = body;
+            PoseStockHand(true);
+        }
+        if (!heldGun.IsValid() || !handBone.IsValid() || !socketBone.IsValid() ||
+            !elbowBone.IsValid() || !upperBone.IsValid()) return;
+        if (!body.TryGetBoneTransformAnimation(HoldBone, out var socket) ||
+            !body.TryGetBoneTransformAnimation("arm_lower_R", out var elbow) ||
+            !body.TryGetBoneTransformAnimation("arm_upper_R", out var upper) ||
+            !body.TryGetBoneTransformAnimation("clavicle_R", out var shoulder)) return;
+
+        // Follow the original animated socket without feeding the corrected wrist back into it.
+        var gunFrame = socket.ToWorld(heldRoot.LocalTransform).ToWorld(heldGun.LocalTransform);
+        var hand = gunFrame.ToWorld(stockWrist);
+        // Swing the elbow out along the shoulder-wrist axis to ease the wrist bend.
+        var swing = Rotation.FromAxis((hand.Position - upper.Position).Normal, -25f);
+        var arm = new Transform(upper.Position, swing * upper.Rotation, upper.Scale);
+        var joint = arm.ToWorld(upper.ToLocal(elbow));
+        var bend = Rotation.FromToRotation(elbow.Rotation.Forward, (hand.Position - joint.Position).Normal);
+        var forearm = new Transform(joint.Position, bend * elbow.Rotation, elbow.Scale);
+        upperBone.LocalTransform = shoulder.ToLocal(arm);
+        elbowBone.LocalTransform = arm.ToLocal(forearm);
+        handBone.LocalTransform = forearm.ToLocal(hand);
+        socketBone.LocalTransform = hand.ToLocal(socket);
+    }
+
+    private void ReleaseStockHand()
+    {
+        foreach (var bone in posedBones)
+            if (bone.IsValid()) bone.Flags &= ~GameObjectFlags.ProceduralBone;
+        posedBones.Clear();
+        stockBody = null;
+        heldRoot = null;
+        heldGun = null;
+    }
+
+    protected override void OnHolstered()
+    {
+        ReleaseStockHand();
+        base.OnHolstered();
+    }
+
+    protected override void OnDisabled()
+    {
+        ReleaseStockHand();
+        base.OnDisabled();
+    }
+
+    private void StockFinger(bool world, string root, string middle, string tip,
+        Vector3 start, Rotation a, Rotation b, Rotation c, float first, float second)
+    {
+        if (!world)
+        {
+            Finger(root, middle, tip, start, a, b, c, first, second);
+            return;
+        }
+        var joint = stockBody.GetBoneObject("finger_" + root);
+        if (!joint.IsValid()) return;
+        var parent = stockWrist;
+        if (joint.Parent != handBone) parent = parent.ToWorld(joint.Parent.LocalTransform);
+        PoseBone("finger_" + root, parent.ToLocal(new Transform(start, a)));
+        PoseBone("finger_" + middle, new Transform(Vector3.Forward * first, a.Inverse * b));
+        PoseBone("finger_" + tip, new Transform(Vector3.Forward * second, b.Inverse * c));
+    }
+
+    public void PoseStockHand(bool world)
+    {
+        var wrist = new Vector3(-8.83f, -1.23f, .52f);
+        var palm = Turn(41f, 0f, 90f);
+        if (world)
+        {
+            stockWrist = new Transform(wrist, palm);
+            upperBone = BindBone("arm_upper_R");
+            elbowBone = BindBone("arm_lower_R");
+            handBone = BindBone("hand_R");
+            socketBone = BindBone(HoldBone);
+        }
+        else Forearm(false, wrist, palm);
+
+        StockFinger(world, "thumb_0_R", "thumb_1_R", "thumb_2_R", wrist + palm * new Vector3(.78f, 1.04f, -.77f),
+            Turn(-4f, 54f, -24f), Turn(22f, 6f, -18f), Turn(31f, -17f, -14f), 1.87f, 1.43f);
+        StockFinger(world, "index_0_R", "index_1_R", "index_2_R", wrist + palm * new Vector3(3.72f, 1.13f, 0f),
+            Turn(16f, 8f, 86f), Turn(5f, 39f, 88f), Turn(-2f, 100f, 92f), 1.75f, 1.18f);
+
+        // Wrap the three lower fingers under the tapered neck of the stock.
+        StockFinger(world, "middle_0_R", "middle_1_R", "middle_2_R", wrist + palm * new Vector3(3.72f, .14f, .18f),
+            Turn(2f, 74f, 90f), Turn(-54f, 112f, 96f), Turn(-76f, 179f, 98f), 2.12f, 1.18f);
+        StockFinger(world, "ring_0_R", "ring_1_R", "ring_2_R", wrist + palm * new Vector3(3.44f, -.84f, -.04f),
+            Turn(-10f, 77f, 90f), Turn(-46f, 107f, 96f), Turn(-78f, 174f, 98f), 1.84f, 1.18f);
+        StockFinger(world, "pinky_0_R", "pinky_1_R", "pinky_2_R", wrist + palm * new Vector3(2.95f, -1.6f, -.4f),
+            Turn(-18f, 75f, 90f), Turn(-48f, 107f, 96f), Turn(-75f, 174f, 98f), 1.50f, .88f);
     }
 }

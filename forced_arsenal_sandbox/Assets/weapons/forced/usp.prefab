@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "d975fca1-696e-4a95-bfb6-367875d8b2ae",
-          "Path": "weapons/usp/sounds/glock_shoot.sound"
+          "Id": "ddd157a6-0a87-444b-a950-a724e950e9a5",
+          "Path": "sounds/forced/usp.sound"
         },
         "AutoReload": false,
         "Ballistics": {
@@ -235,6 +235,10 @@
           "prefab": "weapons/forced/suppressor.prefab"
         },
         "Rail": "0,0,0",
+        "SuppressedAttackSound": {
+          "Id": "a19ba54f-9e12-4834-a8e4-768f2c4d21c3",
+          "Path": "sounds/forced/usp_suppressed.sound"
+        },
         "IronPart": "Sights",
         "__guid": "d55e0b05-338a-5cf6-b6d9-f515f83a621c"
       }

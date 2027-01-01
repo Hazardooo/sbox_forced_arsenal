@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "d975fca1-696e-4a95-bfb6-367875d8b2ae",
-          "Path": "weapons/usp/sounds/glock_shoot.sound"
+          "Id": "5fe88e0a-f9d9-46c2-9bc0-e49a399b5251",
+          "Path": "sounds/forced/glock17.sound"
         },
         "AutoReload": false,
         "Ballistics": {

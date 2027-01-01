@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "f60e6579-98f3-407d-95ea-ad2abe20d922",
-          "Path": "weapons/sniper/sounds/m700_shot.sound"
+          "Id": "ab2b7180-2e8c-40a4-9d9d-19de268b327b",
+          "Path": "sounds/forced/awp.sound"
         },
         "AutoReload": false,
         "Ballistics": {
@@ -239,6 +239,10 @@
           "prefab": "weapons/forced/suppressor.prefab"
         },
         "Rail": "0,0,0",
+        "SuppressedAttackSound": {
+          "Id": "730c65a8-b412-4009-91db-a4cc0f16c66e",
+          "Path": "sounds/forced/awp_suppressed.sound"
+        },
         "IronPart": "",
         "__guid": "d32db813-1ef1-5da8-91b5-d8a927e2cdbe"
       }

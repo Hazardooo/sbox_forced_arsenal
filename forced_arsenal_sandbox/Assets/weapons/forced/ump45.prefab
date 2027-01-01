@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "dd47064c-fd1b-4f82-bd67-c82b1aedadc8",
-          "Path": "weapons/mp5/sounds/mp5_shoot.sound"
+          "Id": "042633db-13fc-43e6-a052-11d672aadee5",
+          "Path": "sounds/forced/ump45.sound"
         },
         "AutoReload": false,
         "Ballistics": {
@@ -238,6 +238,10 @@
           "prefab": "weapons/forced/suppressor.prefab"
         },
         "Rail": "0.2,0,1.9",
+        "SuppressedAttackSound": {
+          "Id": "96ea0ad2-8301-4118-9e53-0655cfda931d",
+          "Path": "sounds/forced/ump45_suppressed.sound"
+        },
         "IronPart": "04   Aperture and hooded post",
         "__guid": "5393d874-7d73-5849-b2d6-858751843e57"
       }

@@ -17,7 +17,7 @@
 | AWP | `ForcedAwp : ArsenalRifle` | Снайперка | Да | Встроенная оптика | 34,1k tris · 3,05 МБ / 546 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
 | UMP-45 | `ForcedUmp45 : ArsenalRifle` | ПП | Да | Голограф | 37,0k tris · 3,34 МБ / 618 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
 | UZI | `ForcedUzi : ArsenalRifle` | ПП | Да | Нет | 34,0k tris · 3,01 МБ / 566 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
-| P-12 | `ArsenalPump : ArsenalShotgun` | Помповый дробовик | Нет | Нет | 35,7k tris · 2,84 МБ / 451 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
+| P-12 | `ArsenalPump : ArsenalShotgun` | Помповый дробовик | Нет | Нет | 34,5k tris · 2,72 МБ / 428 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
 | Мини-обрез | `ArsenalCoach : ArsenalShotgun` | Двустволка | Нет | Нет | 35,9k tris · 2,84 МБ / 446 КБ | Mid-Poly (Blender + запечённый PBR + 2-костная IK + HUD-иконка) |
 | Голографический прицел | `ArsenalMount` (`reflex`) | Модуль | — | — | 5,5k tris · 453 КБ / 79 КБ | Mid-Poly (запечённый PBR + микро-AO) |
 | Глушитель | `ArsenalMount` (`suppressor`) | Модуль | — | — | 4,8k tris · 416 КБ / 77 КБ | Mid-Poly (запечённый PBR + микро-AO) |

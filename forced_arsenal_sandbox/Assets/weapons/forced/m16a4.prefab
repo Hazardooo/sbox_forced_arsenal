@@ -25,8 +25,8 @@
         "AimOffset": "0,0,0",
         "AttackDamageTags": "bullet",
         "AttackSound": {
-          "Id": "f5ae2a24-7e77-45f1-b077-c541e28ec194",
-          "Path": "weapons/m4a1/sounds/m4a1_shoot.sound"
+          "Id": "1a6e2d60-09ca-4b88-9d7f-f9e11c654ce0",
+          "Path": "sounds/forced/m16a4.sound"
         },
         "AutoReload": false,
         "Ballistics": {
@@ -238,6 +238,10 @@
           "prefab": "weapons/forced/suppressor.prefab"
         },
         "Rail": "-0.8,0,1.811",
+        "SuppressedAttackSound": {
+          "Id": "6b7f801a-29ca-42aa-afdc-1f7f062c979d",
+          "Path": "sounds/forced/m16a4_suppressed.sound"
+        },
         "IronPart": "04   Carry handle and aperture",
         "__guid": "d07c7a23-441d-475c-b298-a97147491efd"
       }
